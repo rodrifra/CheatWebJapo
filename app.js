@@ -492,26 +492,7 @@ function mostrarSubcategoria(catIndex, subIndex) {
       if (!coincideGramatica(uso, query, qRomaji, usarRomaji)) return;
     }
 
-    html += `
-    <div class="rule-card">
-    <h3 class="rule-pattern">${uso.patron}</h3>
-    <div class="rule-meaning">${uso.significado}</div>
-
-    <div class="rule-form"><strong>Forma:</strong> <span>${uso.forma}</span></div>
-    <div class="rule-explain">${uso.explicacion}</div>
-
-    <div class="rule-examples">
-    <div class="rule-examples-title">Ejemplos</div>
-    ${uso.ejemplos.map(e => `
-      <div class="rule-example">
-      <div class="rule-example-jp">${furigana(e.jp)}</div>
-      <div class="rule-example-es">${e.es}</div>
-      </div>`).join('')}
-      </div>
-
-      ${uso.excepciones ? `<div class="rule-note"><strong>Excepciones:</strong> ${uso.excepciones}</div>` : ''}
-      ${uso.errores ? `<div class="rule-note"><strong>Errores típicos:</strong> ${uso.errores}</div>` : ''}
-      </div>`;
+    html += htmlFicha(uso, true);
   });
 
   if (html === '') {
@@ -637,6 +618,192 @@ function cambiarFurigana() {
 }
 
 // ==========================================
+// COMPARATIVAS
+// ==========================================
+
+const listaComparativas = () => (typeof COMPARATIVAS === 'undefined' ? [] : COMPARATIVAS);
+
+function buscarUso(id) {
+  return GRAMATICA.flatMap(c => c.subcategorias).flatMap(s => s.usos).find(u => u.id === id);
+}
+
+function htmlFicha(uso, conEnlaces) {
+  const enlaces = !conEnlaces ? '' : listaComparativas().map((g, n) =>
+    g.filas.some(f => f.id === uso.id)
+      ? `<button class="cmp-link" onclick="modalComparativa(${n})">⇄ Comparar: ${g.titulo}</button>` : '').join('');
+
+  return `
+    <div class="rule-card">
+      <h3 class="rule-pattern">${uso.patron}</h3>
+      <div class="rule-meaning">${uso.significado}</div>
+      <div class="rule-form"><strong>Forma:</strong> <span>${uso.forma}</span></div>
+      <div class="rule-explain">${uso.explicacion}</div>
+      <div class="rule-examples">
+        <div class="rule-examples-title">Ejemplos</div>
+        ${uso.ejemplos.map(e => `
+        <div class="rule-example">
+          <div class="rule-example-jp">${furigana(e.jp)}</div>
+          <div class="rule-example-es">${e.es}</div>
+        </div>`).join('')}
+      </div>
+      ${uso.excepciones ? `<div class="rule-note"><strong>Excepciones:</strong> ${uso.excepciones}</div>` : ''}
+      ${uso.errores ? `<div class="rule-note"><strong>Errores típicos:</strong> ${uso.errores}</div>` : ''}
+      ${enlaces}
+    </div>`;
+}
+
+function htmlComparativa(n, enModal) {
+  const filas = listaComparativas()[n].filas.map(f => {
+    const uso = buscarUso(f.id);
+    if (!uso) return '';
+
+    // Normalización: si es objeto, lo metemos en un array; si ya es array, lo dejamos
+    const listaEjemplos = Array.isArray(f.ejemplo) ? f.ejemplo : [f.ejemplo];
+
+    const ejemplosHtml = listaEjemplos.map(e => `
+    <div class="rule-example-jp">${furigana(e.jp)}</div>
+    <div class="rule-example-es">${e.es}</div>
+    `).join('');
+
+    return `<tr>
+    <td><button class="cmp-btn" onclick="modalFicha('${f.id}'${enModal ? `, ${n}` : ''})">${f.patron || uso.patron}</button></td>
+    <td>${f.diferencia}</td>
+    <td>${ejemplosHtml}</td>
+    </tr>`;
+  }).join('');
+  return `<table class="cmp-table">${filas}</table>`;
+}
+
+function modoGramatica(comparar) {
+  document.querySelector('.gram-sidebar').classList.toggle('comparando', comparar);
+  document.getElementById('modoTemasBtn').classList.toggle('active', !comparar);
+  document.getElementById('modoCompararBtn').classList.toggle('active', comparar);
+  volverALista();
+
+  if (comparar) verComparativa(0);
+  else if (modoBusqueda) filtrarGramatica();
+  else if (catActiva >= 0) mostrarSubcategoria(catActiva, Math.max(subcatActiva, 0));
+  else toggleCategoria(0);
+}
+
+function verComparativa(n) {
+  const grupo = listaComparativas()[n];
+  if (!grupo) return;
+  document.querySelectorAll('.sub-cat').forEach(el => el.classList.remove('active'));
+  document.getElementById(`cmp-${n}`).classList.add('active');
+  abrirBloque(document.getElementById(`cmp-${n}`).parentElement.id);
+  document.getElementById('gramHeader').style.display = 'block';
+  document.getElementById('gramSubcategoryTitle').textContent = grupo.titulo;
+  document.getElementById('gramRulesList').innerHTML = htmlComparativa(n, false);
+  document.getElementById('gramContent').scrollTop = 0;
+}
+
+function abrirModalGramatica(titulo, cuerpo, volver) {
+  cerrarModal('modal-dinamico');
+  const sinFurigana = document.getElementById('panel-gramatica').classList.contains('sin-furigana');
+  document.body.insertAdjacentHTML('beforeend', `
+  <div class="modal-overlay active ${sinFurigana ? 'sin-furigana' : ''}" id="modal-dinamico" onclick="if(event.target===this) cerrarModal('modal-dinamico')">
+    <div class="modal-content modal-wide" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title">${titulo}</div>
+          ${volver === undefined ? '' : `<button class="cmp-link" onclick="modalComparativa(${volver})">← Comparativa</button>`}
+        </div>
+        <button class="modal-close" aria-label="Cerrar" onclick="cerrarModal('modal-dinamico')">✕</button>
+      </div>
+      <div class="modal-body">${cuerpo}</div>
+    </div>
+  </div>`);
+  document.body.style.overflow = 'hidden';
+}
+
+function modalComparativa(n) {
+  abrirModalGramatica(listaComparativas()[n].titulo, htmlComparativa(n, true));
+}
+
+function modalFicha(id, volver) {
+  abrirModalGramatica('Ficha', htmlFicha(buscarUso(id), false), volver);
+}
+
+function initComparativas() {
+  const grupos = listaComparativas();
+  grupos.forEach(g => g.filas.forEach(f => {
+    if (!buscarUso(f.id)) console.warn(`Comparativa "${g.titulo}": id inexistente ${f.id}`);
+  }));
+  const bloques = new Map();
+  grupos.forEach((g, i) => {
+    const nombre = g.bloque || 'Otros';
+    if (!bloques.has(nombre)) bloques.set(nombre, []);
+    bloques.get(nombre).push(i);
+  });
+
+  document.getElementById('cmpList').innerHTML = [...bloques].map(([nombre, indices], b) => `
+    <div class="main-cat" id="title-cmp-bloque-${b}" onclick="toggleBloque('cmp-bloque-${b}', ${indices[0]})">
+      <span>${nombre}</span>
+      <span class="cat-icon">▶</span>
+    </div>
+    <div class="subcat-container" id="cmp-bloque-${b}">
+      ${indices.map(i => `<div class="sub-cat" id="cmp-${i}" onclick="verComparativa(${i}); entrarDetalle()">${grupos[i].titulo}</div>`).join('')}
+    </div>`).join('');
+}
+
+function abrirAviso(tipo) {
+  const modalId = 'modal-dinamico';
+  const old = document.getElementById(modalId);
+  if (old) old.remove();
+
+  const titulos = { pasiva: 'Pasiva vs Potencial (Grupo 2)', potencial: 'Potencial vs Pasiva (Grupo 2)' };
+
+  const contenido = tipo === 'pasiva'
+  ? `
+  <tr><td class="conj-label">魚が猫に食べられる</td><td class="conj-val">El pez es comido por el gato</td></tr>
+  <tr><td class="conj-label">魚が食べられる</td><td class="conj-val">Puedo comer pescado</td></tr>
+  <tr><td colspan="2" class="conj-label conj-section">Para evitar la ambigüedad (coloquial)</td></tr>
+  <tr><td class="conj-label">食べられる</td><td class="conj-val">Potencial y Pasiva (contexto)</td></tr>
+  <tr><td class="conj-label">食べれる</td><td class="conj-val">Solo Potencial (ら抜き言葉)</td></tr>
+  `
+  : `
+  <tr><td class="conj-label">魚が食べられる</td><td class="conj-val">Puedo comer pescado</td></tr>
+  <tr><td class="conj-label">魚が猫に食べられる</td><td class="conj-val">El pez es comido por el gato</td></tr>
+  <tr><td colspan="2" class="conj-label conj-section">Para evitar la ambigüedad (coloquial)</td></tr>
+  <tr><td class="conj-label">食べられる</td><td class="conj-val">Potencial y Pasiva (contexto)</td></tr>
+  <tr><td class="conj-label">食べれる</td><td class="conj-val">Solo Potencial (ら抜き言葉)</td></tr>
+  `;
+
+  document.body.insertAdjacentHTML('beforeend', `
+  <div class="modal-overlay active" id="${modalId}" onclick="if(event.target===this) cerrarModal('${modalId}')">
+  <div class="modal-content" role="dialog" aria-modal="true">
+  <div class="modal-header">
+  <div>
+  <div class="modal-title">${titulos[tipo]}</div>
+  <div class="modal-subtitle">En el Grupo 2, la forma pasiva y la potencial son idénticas (食べられる).</div>
+  </div>
+  <button class="modal-close" aria-label="Cerrar" onclick="cerrarModal('${modalId}')">✕</button>
+  </div>
+  <div class="modal-body">
+  <table class="conj-table">
+  ${contenido}
+  </table>
+  </div>
+  </div>
+  </div>`);
+  document.body.style.overflow = 'hidden';
+}
+
+// Abre un bloque y cierra los demás (null = cerrar todos)
+function abrirBloque(id) {
+  document.querySelectorAll('#cmpList .subcat-container').forEach(c => {
+    c.classList.toggle('open', c.id === id);
+    document.getElementById(`title-${c.id}`).classList.toggle('open', c.id === id);
+  });
+}
+
+function toggleBloque(id, primero) {
+  if (document.getElementById(id).classList.contains('open')) abrirBloque(null);
+  else verComparativa(primero);
+}
+
+// ==========================================
 // 3. INICIALIZACIÓN
 // ==========================================
 
@@ -646,6 +813,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   renderVocabulario();
   renderGramaticaSidebar();
+  initComparativas();
 
   // Único escuchador para la tecla Escape
   document.addEventListener('keydown', manejarEscape);

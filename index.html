@@ -171,6 +171,17 @@
   .sin-furigana .rule-example-jp rt { display: none; }
   .sin-furigana .rule-example-jp { line-height: 1.6; }
 
+  .gram-modo { display: flex; gap: 4px; padding: 0.8rem 0.8rem 0; }
+  .gram-modo button { flex: 1; padding: 0.4rem; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--surface); color: var(--text-muted); font-weight: 600; cursor: pointer; }
+  .gram-modo button.active { background: var(--accent-jp); border-color: var(--accent-jp); color: #fff; }
+  #cmpList, .gram-sidebar.comparando #gramSidebar, .gram-sidebar.comparando .gram-search { display: none; }
+  .gram-sidebar.comparando #cmpList { display: block; }
+  .cmp-table { width: 100%; border-collapse: collapse; }
+  .cmp-table td { border-bottom: 1px solid var(--border); padding: 0.8rem 0.5rem; vertical-align: top; }
+  .cmp-btn, .cmp-link { background: none; border: none; color: var(--accent-jp); font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
+  .cmp-link { display: block; margin-top: 0.8rem; font-size: 0.85rem; }
+  .modal-content.modal-wide { max-width: 720px; }
+
   /* RESPONSIVE */
   @media (max-width: 600px) {
     .tab-panel { padding: 1rem; }
@@ -185,6 +196,9 @@
     .gram-back { display: block; }
     .gram-header { padding: 1rem; }
     .gram-rules { padding: 1rem; }
+    .cmp-table tr, .cmp-table td { display: block; }
+    .cmp-table td { border: none; padding: 0.2rem 0; }
+    .cmp-table tr { border-bottom: 1px solid var(--border); padding: 0.6rem 0; }
   }
 </style>
 </head>
@@ -217,12 +231,17 @@
        <span>Temas de Gramática</span>
         <button id="furiganaBtn" class="furi-btn" onclick="cambiarFurigana()">Furigana: sí</button>
       </div>
+      <div class="gram-modo">
+        <button id="modoTemasBtn" class="active" onclick="modoGramatica(false)">Temas</button>
+        <button id="modoCompararBtn" onclick="modoGramatica(true)">Comparar</button>
+      </div>
       <div class="gram-search">
         <span class="gram-search-icon">🔍</span>
         <input type="text" id="gramSearchInput" class="gram-search-input" placeholder="Buscar regla..." oninput="filtrarGramatica()">
         <button id="gramClearBtn" class="gram-search-clear" onclick="limpiarBusquedaGramatica()">✕</button>
       </div>
       <div id="gramSidebar" class="gram-tree"></div>
+      <div id="cmpList" class="gram-tree"></div>
     </div>
     <div class="gram-content" id="gramContent">
       <div id="gramHeader" class="gram-header">
@@ -248,6 +267,9 @@
     <button class="conj-btn" onclick="showConjMain('ta', this)">Forma た (Pasado)</button>
     <button class="conj-btn" onclick="showConjMain('adjetivos', this)">Adjetivos</button>
     <button class="conj-btn" onclick="showConjMain('transitividad', this)">Trans/Intrans</button>
+    <button class="conj-btn" onclick="showConjMain('potencial', this)">Forma potencial</button>
+    <button class="conj-btn" onclick="showConjMain('volitiva', this)">Forma volitiva</button>
+    <button class="conj-btn" onclick="showConjMain('pasiva', this)">Forma pasiva</button>
   </div>
 
   <!-- CONTENEDOR: FORMA て -->
@@ -473,6 +495,114 @@
       Ejemplo: <span class="example-jp">ドアが開く</span> (La puerta se abre).</p>
     </div>
   </div>
+
+    <!-- CONTENEDOR: FORMA POTENCIAL -->
+  <div class="conj-content" id="conj-main-potencial">
+    <div class="conj-group">
+      <h3>Verbos Grupo 1 (Godan)</h3>
+      <p>Se cambia la vocal final <strong>u</strong> por <strong>e</strong> y se añade <strong>る</strong>.<br>
+      • 買う → <span class="example-jp">買える</span> (Puedo comprar)<br>
+      • 書く → <span class="example-jp">書ける</span><br>
+      • 話す → <span class="example-jp">話せる</span><br>
+      • 待つ → <span class="example-jp">待てる</span><br>
+      • 死ぬ → <span class="example-jp">死ねる</span><br>
+      • 遊ぶ → <span class="example-jp">遊べる</span><br>
+      • 読む → <span class="example-jp">読める</span><br>
+      • 帰る → <span class="example-jp">帰れる</span></p>
+    </div>
+
+    <div class="conj-group">
+      <h3>Grupo 2 (Ichidan) <button class="exc-btn" onclick="abrirAviso('potencial')">Ojo ↗</button></h3>
+      <p>Se quita <strong>る</strong> y se añade <strong>られる</strong>.<br>
+      • 食べる → <span class="example-jp">食べられる</span><br>
+      • 見る → <span class="example-jp">見られる</span></p>
+    </div>
+
+    <div class="conj-group">
+      <h3>Grupo 3 (Irregulares)</h3>
+      <p>• <span class="example-jp">する → できる</span> (¡Ojo, no es される!)<br>
+      • <span class="example-jp">来る → 来られる (こられる)</span></p>
+    </div>
+
+    <div class="conj-group">
+      <h3>Partículas con el potencial</h3>
+      <p>El objeto directo que normalmente llevaría <strong>を</strong> suele cambiar a <strong>が</strong>.<br>
+      • 日本語[にほんご]が話[はな]せます (Puedo hablar japonés).<br>
+      • この店[みせ]ではカードが使[つか]えます (En esta tienda se puede usar tarjeta).</p>
+    </div>
+  </div>
+
+  <!-- CONTENEDOR: FORMA VOLITIVA -->
+  <div class="conj-content" id="conj-main-volitiva">
+    <div class="conj-group">
+      <h3>Verbos Grupo 1 (Godan)</h3>
+      <p>Se cambia la vocal final <strong>u</strong> por <strong>o</strong> y se añade <strong>う</strong>.<br>
+      • 買う → <span class="example-jp">買おう</span><br>
+      • 書く → <span class="example-jp">書こう</span><br>
+      • 話す → <span class="example-jp">話そう</span><br>
+      • 待つ → <span class="example-jp">待とう</span><br>
+      • 死ぬ → <span class="example-jp">死のう</span><br>
+      • 遊ぶ → <span class="example-jp">遊ぼう</span><br>
+      • 読む → <span class="example-jp">読もう</span><br>
+      • 帰る → <span class="example-jp">帰ろう</span></p>
+    </div>
+
+    <div class="conj-group">
+      <h3>Grupo 2 (Ichidan)</h3>
+      <p>Se quita <strong>る</strong> y se añade <strong>よう</strong>.<br>
+      • 食べる → <span class="example-jp">食べよう</span><br>
+      • 見る → <span class="example-jp">見よう</span></p>
+    </div>
+
+    <div class="conj-group">
+      <h3>Grupo 3 (Irregulares)</h3>
+      <p>• <span class="example-jp">する → しよう</span><br>
+      • <span class="example-jp">来る → 来よう (こよう)</span></p>
+    </div>
+
+    <div class="conj-group">
+      <h3>Usos principales</h3>
+      <p>• <strong>Intención:</strong> ～ようと思います (Creo que voy a...)<br>
+      • <strong>Invitación:</strong> ～ましょう (Vamos a...)<br>
+      • <strong>Voluntad:</strong> ～ようとしています (Estoy intentando...)</p>
+    </div>
+  </div>
+
+  <!-- CONTENEDOR: FORMA PASIVA -->
+  <div class="conj-content" id="conj-main-pasiva">
+    <div class="conj-group">
+      <h3>Verbos Grupo 1 (Godan)</h3>
+      <p>Se cambia la vocal final <strong>u</strong> por <strong>a</strong> y se añade <strong>れる</strong>.<br>
+      • 買う → <span class="example-jp">買われる</span> (Ser comprado)<br>
+      • 書く → <span class="example-jp">書かれる</span><br>
+      • 話す → <span class="example-jp">話される</span><br>
+      • 待つ → <span class="example-jp">待たれる</span><br>
+      • 死ぬ → <span class="example-jp">死なれる</span><br>
+      • 遊ぶ → <span class="example-jp">遊ばれる</span><br>
+      • 読む → <span class="example-jp">読まれる</span><br>
+      • 帰る → <span class="example-jp">帰られる</span></p>
+    </div>
+
+    <div class="conj-group">
+      <h3>Grupo 2 (Ichidan) <button class="exc-btn" onclick="abrirAviso('pasiva')">Ojo ↗</button></h3>
+      <p>Se quita <strong>る</strong> y se añade <strong>られる</strong>.<br>
+      • 食べる → <span class="example-jp">食べられる</span><br>
+      • 見る → <span class="example-jp">見られる</span></p>
+    </div>
+
+    <div class="conj-group">
+      <h3>Grupo 3 (Irregulares)</h3>
+      <p>• <span class="example-jp">する → される</span><br>
+      • <span class="example-jp">来る → 来られる (こられる)</span></p>
+    </div>
+
+    <div class="conj-group">
+      <h3>Partículas con la pasiva</h3>
+      <p>El agente que realiza la acción lleva <strong>に</strong> (o によって en contextos formales).<br>
+      • 先生[せんせい]に褒[ほ]められました (Fui elogiado por el profesor).<br>
+      • 雨[あめ]に降[ふ]られました (Me llovió encima - pasiva de sufrimiento).</p>
+    </div>
+  </div>
 </div>
 
 <!-- PANEL 3: VOCABULARIO -->
@@ -535,6 +665,7 @@
 <script src="datos_vocabulario.js"></script>
 <script src="datos_gramatica.js"></script>
 <!-- <script src="datos_conjugaciones.js"></script> -->
+<script src="datos_comparativa.js"></script>
 <script src="app.js"></script>
 
 <script>
