@@ -652,26 +652,105 @@ function htmlFicha(uso, conEnlaces) {
     </div>`;
 }
 
-function htmlComparativa(n, enModal) {
-  const filas = listaComparativas()[n].filas.map(f => {
-    const uso = buscarUso(f.id);
-    if (!uso) return '';
+// {texto} en un ejemplo de comparativa = parte resaltada
+const resaltar = jp => furigana(jp).replace(/\{([^{}]+)\}/g, '<mark class="cmp-mark">$1</mark>');
+
+function cambiarVista(n, enModal, esquema) {
+  const destino = enModal ? '#modal-dinamico .modal-body' : '#gramRulesList';
+  document.querySelector(destino).innerHTML = htmlComparativa(n, enModal, esquema);
+  if (!enModal) actualizarBotonVista(n, esquema);
+}
+
+// Botón único de la cabecera: solo en grupos con esquema
+function actualizarBotonVista(n, esquema) {
+  const btn = document.getElementById('cmpVistaBtn');
+  btn.style.display = listaComparativas()[n].filas.some(f => f.flujo || f.dibujo) ? 'block' : 'none';
+  btn.textContent = esquema ? 'Vista tabla' : 'Vista visual';
+  btn.onclick = () => cambiarVista(n, false, !esquema);
+}
+
+const DIBUJOS = {
+  "toki-ru": ["V-る とき: antes de llegar", "<svg viewBox=\"0 0 360 90\" role=\"img\"><line x1=\"10\" y1=\"50\" x2=\"345\" y2=\"50\" stroke=\"var(--text-muted)\" stroke-width=\"2\" /><path d=\"M352 50l-10 -6v12z\" fill=\"var(--text-muted)\"/><circle cx=\"230\" cy=\"50\" r=\"7\" fill=\"var(--text-muted)\"/><text x=\"230\" y=\"75\" text-anchor=\"middle\" fill=\"var(--text-muted)\" font-size=\"14\">llegas a Japón</text><circle cx=\"110\" cy=\"50\" r=\"7\" fill=\"var(--accent-jp)\"/><text x=\"110\" y=\"30\" text-anchor=\"middle\" fill=\"var(--accent-jp)\" font-size=\"14\">compras la cámara</text></svg>"],
+  "toki-ta": ["V-た とき: ya allí", "<svg viewBox=\"0 0 360 90\" role=\"img\"><line x1=\"10\" y1=\"50\" x2=\"345\" y2=\"50\" stroke=\"var(--text-muted)\" stroke-width=\"2\" /><path d=\"M352 50l-10 -6v12z\" fill=\"var(--text-muted)\"/><circle cx=\"120\" cy=\"50\" r=\"7\" fill=\"var(--text-muted)\"/><text x=\"120\" y=\"75\" text-anchor=\"middle\" fill=\"var(--text-muted)\" font-size=\"14\">llegas a Japón</text><circle cx=\"250\" cy=\"50\" r=\"7\" fill=\"var(--accent-jp)\"/><text x=\"250\" y=\"30\" text-anchor=\"middle\" fill=\"var(--accent-jp)\" font-size=\"14\">compras la cámara</text></svg>"],
+  "toki-teiru": ["V-ている とき: mientras dura", "<svg viewBox=\"0 0 360 90\" role=\"img\"><line x1=\"10\" y1=\"50\" x2=\"345\" y2=\"50\" stroke=\"var(--text-muted)\" stroke-width=\"2\" /><path d=\"M352 50l-10 -6v12z\" fill=\"var(--text-muted)\"/><line x1=\"80\" y1=\"50\" x2=\"290\" y2=\"50\" stroke=\"var(--text-muted)\" stroke-width=\"12\" /><text x=\"185\" y=\"75\" text-anchor=\"middle\" fill=\"var(--text-muted)\" font-size=\"14\">vas en el tren</text><line x1=\"140\" y1=\"36\" x2=\"230\" y2=\"36\" stroke=\"var(--accent-jp)\" stroke-width=\"6\" /><text x=\"185\" y=\"24\" text-anchor=\"middle\" fill=\"var(--accent-jp)\" font-size=\"14\">escuchas música</text></svg>"],
+  "ni": ["に: un punto de destino", "<svg viewBox=\"0 0 360 80\" role=\"img\"><line x1=\"30\" y1=\"45\" x2=\"255\" y2=\"45\" stroke=\"var(--text-muted)\" stroke-width=\"2\" /><path d=\"M262 45l-10 -6v12z\" fill=\"var(--text-muted)\"/><circle cx=\"280\" cy=\"45\" r=\"7\" fill=\"var(--accent-jp)\"/><text x=\"280\" y=\"72\" text-anchor=\"middle\" fill=\"var(--text-primary)\" font-size=\"14\">escuela</text></svg>"],
+  "de": ["で: la zona donde pasa la acción", "<svg viewBox=\"0 0 360 90\" role=\"img\"><rect x=\"80\" y=\"22\" width=\"200\" height=\"46\" rx=\"8\" fill=\"var(--border)\"/><circle cx=\"140\" cy=\"45\" r=\"7\" fill=\"var(--accent-jp)\"/><circle cx=\"185\" cy=\"35\" r=\"7\" fill=\"var(--accent-jp)\"/><circle cx=\"225\" cy=\"52\" r=\"7\" fill=\"var(--accent-jp)\"/><text x=\"180\" y=\"85\" text-anchor=\"middle\" fill=\"var(--text-primary)\" font-size=\"14\">parque</text></svg>"],
+  "wo": ["を: recorrido que la atraviesa", "<svg viewBox=\"0 0 360 90\" role=\"img\"><rect x=\"80\" y=\"22\" width=\"200\" height=\"46\" rx=\"8\" fill=\"var(--border)\"/><path d=\"M30 45C100 5 150 85 200 45S290 40 325 45\" fill=\"none\" stroke=\"var(--accent-jp)\" stroke-width=\"3\" stroke-dasharray=\"7 5\"/><path d=\"M337 45l-10 -6v12z\" fill=\"var(--text-muted)\"/><text x=\"180\" y=\"85\" text-anchor=\"middle\" fill=\"var(--text-primary)\" font-size=\"14\">parque</text></svg>"],
+  "e": ["へ: dirección, sin marcar la llegada", "<svg viewBox=\"0 0 360 80\" role=\"img\"><line x1=\"30\" y1=\"45\" x2=\"230\" y2=\"45\" stroke=\"var(--text-muted)\" stroke-width=\"2\" /><path d=\"M238 45l-10 -6v12z\" fill=\"var(--text-muted)\"/><line x1=\"245\" y1=\"45\" x2=\"300\" y2=\"45\" stroke=\"var(--text-muted)\" stroke-width=\"2\" stroke-dasharray=\"3 6\"/><text x=\"315\" y=\"72\" text-anchor=\"middle\" fill=\"var(--text-primary)\" font-size=\"14\">Japón</text></svg>"],
+  "teiru-curso": ["ています: acción en curso", "<svg viewBox=\"0 0 360 90\" role=\"img\"><line x1=\"10\" y1=\"45\" x2=\"345\" y2=\"45\" stroke=\"var(--text-muted)\" stroke-width=\"2\" /><path d=\"M352 45l-10 -6v12z\" fill=\"var(--text-muted)\"/><line x1=\"230\" y1=\"10\" x2=\"230\" y2=\"62\" stroke=\"var(--text-primary)\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><text x=\"230\" y=\"82\" text-anchor=\"middle\" fill=\"var(--text-primary)\" font-size=\"14\">ahora</text><line x1=\"150\" y1=\"45\" x2=\"290\" y2=\"45\" stroke=\"var(--accent-jp)\" stroke-width=\"8\" /><text x=\"150\" y=\"25\" text-anchor=\"middle\" fill=\"var(--accent-jp)\" font-size=\"14\">comiendo</text></svg>"],
+  "teiru-estado": ["ています: resultado que sigue", "<svg viewBox=\"0 0 360 90\" role=\"img\"><line x1=\"10\" y1=\"45\" x2=\"345\" y2=\"45\" stroke=\"var(--text-muted)\" stroke-width=\"2\" /><path d=\"M352 45l-10 -6v12z\" fill=\"var(--text-muted)\"/><line x1=\"230\" y1=\"10\" x2=\"230\" y2=\"62\" stroke=\"var(--text-primary)\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><text x=\"230\" y=\"82\" text-anchor=\"middle\" fill=\"var(--text-primary)\" font-size=\"14\">ahora</text><circle cx=\"90\" cy=\"45\" r=\"7\" fill=\"var(--text-muted)\"/><text x=\"90\" y=\"25\" text-anchor=\"middle\" fill=\"var(--text-muted)\" font-size=\"14\">se abre</text><line x1=\"90\" y1=\"45\" x2=\"290\" y2=\"45\" stroke=\"var(--accent-jp)\" stroke-width=\"8\" /><text x=\"170\" y=\"25\" text-anchor=\"middle\" fill=\"var(--accent-jp)\" font-size=\"14\">abierta</text></svg>"],
+  "tearu": ["てあります: alguien lo dejó así", "<svg viewBox=\"0 0 360 90\" role=\"img\"><line x1=\"10\" y1=\"45\" x2=\"345\" y2=\"45\" stroke=\"var(--text-muted)\" stroke-width=\"2\" /><path d=\"M352 45l-10 -6v12z\" fill=\"var(--text-muted)\"/><line x1=\"230\" y1=\"10\" x2=\"230\" y2=\"62\" stroke=\"var(--text-primary)\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><text x=\"230\" y=\"82\" text-anchor=\"middle\" fill=\"var(--text-primary)\" font-size=\"14\">ahora</text><circle cx=\"90\" cy=\"45\" r=\"7\" fill=\"var(--text-primary)\"/><text x=\"90\" y=\"25\" text-anchor=\"middle\" fill=\"var(--text-primary)\" font-size=\"14\">alguien la abre</text><line x1=\"90\" y1=\"45\" x2=\"290\" y2=\"45\" stroke=\"var(--accent-jp)\" stroke-width=\"8\" /><text x=\"190\" y=\"62\" text-anchor=\"middle\" fill=\"var(--text-muted)\" font-size=\"14\">a propósito</text></svg>"],
+  "teoku": ["ておきます: hacer de antemano", "<svg viewBox=\"0 0 360 90\" role=\"img\"><line x1=\"10\" y1=\"45\" x2=\"345\" y2=\"45\" stroke=\"var(--text-muted)\" stroke-width=\"2\" /><path d=\"M352 45l-10 -6v12z\" fill=\"var(--text-muted)\"/><line x1=\"90\" y1=\"10\" x2=\"90\" y2=\"62\" stroke=\"var(--text-primary)\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><text x=\"90\" y=\"82\" text-anchor=\"middle\" fill=\"var(--text-primary)\" font-size=\"14\">ahora</text><circle cx=\"150\" cy=\"45\" r=\"7\" fill=\"var(--accent-jp)\"/><text x=\"150\" y=\"25\" text-anchor=\"middle\" fill=\"var(--accent-jp)\" font-size=\"14\">reservas</text><circle cx=\"290\" cy=\"45\" r=\"7\" fill=\"var(--text-muted)\"/><text x=\"290\" y=\"25\" text-anchor=\"middle\" fill=\"var(--text-muted)\" font-size=\"14\">viaje</text></svg>"],
+};
+
+// Tarjetas con dibujo: el título abre la ficha, el ejemplo sale de los datos
+function htmlDibujos(filas, n, enModal) {
+  return filas.map(f => {
+    const [titulo, svg] = DIBUJOS[f.dibujo];
+    const e = [].concat(f.ejemplo)[0];
+    return `<div class="dibujo">
+      <button class="cmp-btn" onclick="modalFicha('${f.id}'${enModal ? `, ${n}` : ''})">${titulo}</button>
+      ${svg}
+      <div class="rule-example-jp">${resaltar(e.jp)}</div>
+      <div class="rule-example-es">${e.es}</div>
+    </div>`;
+  }).join('');
+}
+
+function htmlEsquema(datos, n, enModal) {
+  const dibujos = datos.filter(f => f.dibujo);
+  if (dibujos.length) return htmlDibujos(dibujos, n, enModal);
+
+  const quien = (nombre, sujeto) => `<div class="flujo-quien${sujeto ? ' sujeto' : ''}">${nombre}</div>`;
+  const filas = datos.filter(f => f.flujo || f.dibujo);
+
+  return [...new Set(filas.map(f => f.flujo.tipo))].map(tipo => `
+    <div class="rule-examples-title">${tipo}</div>
+    ${filas.filter(f => f.flujo.tipo === tipo).map(({ id, flujo }) => {
+      const verbo = id && buscarUso(id)
+        ? `<button class="cmp-btn" onclick="modalFicha('${id}'${enModal ? `, ${n}` : ''})">${flujo.verbo}</button>`
+        : `<strong>${flujo.verbo}</strong>`;
+      return `<div class="flujo">
+        ${quien('わたし', flujo.sujeto === 'yo')}
+        <div>${verbo}<div class="flujo-flecha ${flujo.sentido}"></div></div>
+        ${quien('ともだち', flujo.sujeto === 'otro')}
+      </div>`;
+    }).join('')}`).join('') + '<div class="rule-example-es">Recuadro resaltado: sujeto. La flecha apunta a quien recibe.</div>';
+}
+
+function htmlComparativa(n, enModal, esquema = listaComparativas()[n].filas.some(f => f.flujo || f.dibujo)) {
+  const { escala, filas: datos } = listaComparativas()[n];
+  // En el modal no hay cabecera propia: el botón va sobre el contenido
+  const selector = enModal && datos.some(f => f.flujo || f.dibujo)
+    ? `<button class="furi-btn cmp-vista" onclick="cambiarVista(${n}, true, ${!esquema})">${esquema ? 'Vista tabla' : 'Vista visual'}</button>` : '';
+  if (esquema) return selector + htmlEsquema(datos, n, enModal);
+  const filas = datos.map(f => {
+    const uso = f.id ? buscarUso(f.id) : null;
+    if (f.id && !uso) return '';
+
+    // Filas sin id: texto sin enlace
+    const nombre = uso
+      ? `<button class="cmp-btn" onclick="modalFicha('${f.id}'${enModal ? `, ${n}` : ''})">${f.patron || uso.patron}</button>`
+      : `<strong>${f.patron}</strong>`;
 
     // Normalización: si es objeto, lo metemos en un array; si ya es array, lo dejamos
     const listaEjemplos = Array.isArray(f.ejemplo) ? f.ejemplo : [f.ejemplo];
 
     const ejemplosHtml = listaEjemplos.map(e => `
-    <div class="rule-example-jp">${furigana(e.jp)}</div>
+    <div class="rule-example-jp">${resaltar(e.jp)}</div>
     <div class="rule-example-es">${e.es}</div>
     `).join('');
 
     return `<tr>
-    <td><button class="cmp-btn" onclick="modalFicha('${f.id}'${enModal ? `, ${n}` : ''})">${f.patron || uso.patron}</button></td>
+    <td>${nombre}</td>
     <td>${f.diferencia}</td>
     <td>${ejemplosHtml}</td>
     </tr>`;
   }).join('');
-  return `<table class="cmp-table">${filas}</table>`;
+  const tabla = `<table class="cmp-table">${filas}</table>`;
+  return selector + (escala
+    ? `<div class="rule-example-es">▲ ${escala.arriba}</div>${tabla}<div class="rule-example-es">▼ ${escala.abajo}</div>`
+    : tabla);
 }
 
 function modoGramatica(comparar) {
@@ -679,6 +758,7 @@ function modoGramatica(comparar) {
   document.getElementById('modoTemasBtn').classList.toggle('active', !comparar);
   document.getElementById('modoCompararBtn').classList.toggle('active', comparar);
   volverALista();
+  document.getElementById('cmpVistaBtn').style.display = 'none';
 
   if (comparar) verComparativa(0);
   else if (modoBusqueda) filtrarGramatica();
@@ -695,6 +775,7 @@ function verComparativa(n) {
   document.getElementById('gramHeader').style.display = 'block';
   document.getElementById('gramSubcategoryTitle').textContent = grupo.titulo;
   document.getElementById('gramRulesList').innerHTML = htmlComparativa(n, false);
+  actualizarBotonVista(n, true);
   document.getElementById('gramContent').scrollTop = 0;
 }
 
@@ -728,7 +809,7 @@ function modalFicha(id, volver) {
 function initComparativas() {
   const grupos = listaComparativas();
   grupos.forEach(g => g.filas.forEach(f => {
-    if (!buscarUso(f.id)) console.warn(`Comparativa "${g.titulo}": id inexistente ${f.id}`);
+    if (f.id && !buscarUso(f.id)) console.warn(`Comparativa "${g.titulo}": id inexistente ${f.id}`);
   }));
   const bloques = new Map();
   grupos.forEach((g, i) => {

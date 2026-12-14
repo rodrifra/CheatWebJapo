@@ -180,6 +180,18 @@
   .cmp-table td { border-bottom: 1px solid var(--border); padding: 0.8rem 0.5rem; vertical-align: top; }
   .cmp-btn, .cmp-link { background: none; border: none; color: var(--accent-jp); font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
   .cmp-link { display: block; margin-top: 0.8rem; font-size: 0.85rem; }
+  .cmp-mark { background: none; color: var(--accent-jp); font-weight: 700; border-bottom: 2px solid var(--accent-jp); }
+  .cmp-vista { display: block; margin: 0 0 1rem auto; }
+  .dibujo { max-width: 480px; margin-bottom: 0.8rem; padding: 0.7rem; border: 1px solid var(--border); border-radius: 10px; text-align: center; }
+  .dibujo svg { display: block; width: 100%; }
+  #cmpVistaBtn { display: none; position: absolute; right: 1rem; top: 1rem; }
+  .flujo { display: grid; grid-template-columns: 6rem 1fr 6rem; gap: 0.6rem; align-items: center; max-width: 480px; margin: 0.8rem 0 1.2rem; text-align: center; color: var(--text-primary); }
+  .flujo-quien { border: 1px solid var(--border-strong); border-radius: 8px; padding: 0.4rem; }
+  .flujo-quien.sujeto { border: 2px solid var(--accent-jp); font-weight: 700; }
+  .flujo-flecha { position: relative; border-bottom: 2px solid var(--text-muted); }
+  .flujo-flecha::after { position: absolute; bottom: -0.75rem; color: var(--text-muted); }
+  .flujo-flecha.sale::after { content: "▶"; right: -2px; }
+  .flujo-flecha.llega::after { content: "◀"; left: -2px; }
   .modal-content.modal-wide { max-width: 720px; }
 
   /* RESPONSIVE */
@@ -247,6 +259,7 @@
       <div id="gramHeader" class="gram-header">
         <button class="gram-back" onclick="volverALista()">← Volver a temas</button>
         <h2 id="gramSubcategoryTitle" class="gram-title">Subcategoría</h2>
+        <button id="cmpVistaBtn" class="furi-btn"></button>
       </div>
       <div id="gramRulesList" class="gram-rules">
         <div class="construction-msg">

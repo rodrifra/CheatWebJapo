@@ -99,7 +99,7 @@ const GRAMATICA = [
                 { jp: "パンと卵[たまご]を買[か]いました。", es: "Compré pan y huevos. (Lista completa)" },
                 { jp: "友達[ともだち]と映画[えいが]を見[み]ます。", es: "Veré una película con mi amigo. (Compañía)" },
                 { jp: "妹[いもうと]と2人[ふたり]で、京都[きょうと]に来[き]ました。", es: "Mi hermana menor y yo (2 personas) vinimos a Kioto. (Persona + と + Contador + で)" },
-                { jp: "今月[こんげつ]から友達[ともだち]と3人[さんにん]で、バンドを始[はじ]めます。", es: "A partir de este mes, vamos a empezar una banda entre 3 amigos (y yo). (Persona + と + Contador + で)" }
+                { jp: "今月[こんげつ]から友達[ともだち]と3人[さんにん]で、バンドを始[はじ]めます。", es: "Vamos a empezar una banda entre tres: dos amigos y yo." }
               ],
               excepciones: "Para listas incompletas se usa や. Ojo con el contador de personas: si va después de と (妹と2人で), incluye al hablante (2 personas en total). Si va antes de と (妹2人と), no incluye al hablante (3 personas en total).",
               errores: "Usar と para listas infinitas: ✗ リンゴとバナナとイチゴと..."
@@ -1474,13 +1474,17 @@ const GRAMATICA = [
             patron: "V-(ら) れます (Voz Pasiva)",
             significado: "Ser hecho / Sufrir una acción",
             forma: "Grupo 1: U→A+れます / Grupo 2: quitar る+られます / Irregulares: されます, こられます",
-              explicacion: "El sujeto recibe la acción de otra persona. Se usa mucho para molestias (pasiva de sufrimiento).",
+              explicacion: "El sujeto recibe la acción de otra persona. Se usa mucho para molestias (pasiva de sufrimiento). También se usa para hechos históricos (donde no importa el agente) y para acciones habituales o estados (V-られています). El agente que realiza la acción lleva la partícula に (o によって si es el creador de una obra o invento).",
               ejemplos: [
                 { jp: "先生[せんせい]に褒[ほ]められました。", es: "Fui elogiado por el profesor." },
-                { jp: "雨[あめ]に降[ふ]られました。", es: "Me llovió encima." }
+                { jp: "雨[あめ]に降[ふ]られました。", es: "Me llovió encima." },
+                { jp: "京都[きょうと]は8世紀[せいき]の終[お]わりに作[つく]られました。", es: "Kioto fue construida a finales del siglo VIII. (Hecho histórico)" },
+                { jp: "「ドンキホーテ」はセルバンテスによって書[か]かれました。", es: "Don Quijote fue escrito por Cervantes. (Agente con によって)" },
+                { jp: "この本[ほん]は世界中[せかいじゅう]で読[よ]まれています。", es: "Este libro es leído en todo el mundo. (Estado habitual)" },
+                { jp: "紫式部[むらさきしきぶ]は日本[にほん]の有名[ゆうめい]な作家[さっか]として、よく知[し]られています。", es: "Murasaki Shikibu es muy conocida como una famosa escritora japonesa. (Reconocimiento)" }
               ],
-              excepciones: "El agente que realiza la acción lleva la partícula に (o によって).",
-              errores: "Olvidar la partícula に: ✗ 先生が褒められました."
+              excepciones: "El agente que realiza la acción lleva la partícula に (o によって en contextos formales o para creadores).",
+              errores: "Olvidar la partícula に: ✗ 先生が褒められました. Usar に en lugar de によって para un creador: ✗ セルバンテスに書かれました (aunque es aceptable en algunos contextos, によって es más preciso)."
           },
           {
             id: "C6V2",
@@ -1600,6 +1604,19 @@ const GRAMATICA = [
               ],
               excepciones: "Si el favor lo hago yo, uso あげる. Si lo hace otro por mí, uso くれる.",
               errores: "Usar くれる cuando el que hace el favor soy yo (✗ 私が友達を送ってくれました → ✓ 私が友達を送ってあげました)."
+          },
+          {
+            id: "C6D6",
+            patron: "N（ひと）は／が C を くれます",
+            significado: "Alguien me da algo (a mí o a mi grupo)",
+            forma: "Persona + は/が + (私に) + Objeto + を + くれます",
+              explicacion: "Indica que otra persona da algo al hablante (o a su grupo cercano). El sujeto es siempre el dador, y el receptor (yo) no se marca con に si es obvio, o se usa 私に si hay ambigüedad.",
+              ejemplos: [
+                { jp: "友達[ともだち]が本[ほん]をくれました。", es: "Mi amigo me dio un libro." },
+                { jp: "母[はは]がお金[かね]をくれました。", es: "Mi madre me dio dinero." }
+              ],
+              excepciones: "Si el receptor no soy yo (o mi grupo), se usa あげる, no くれる.",
+              errores: "Usar くれる cuando yo doy a otro: ✗ 私が友達に本をくれました → ✓ 私が友達に本をあげました."
           }
         ]
       }
@@ -1685,15 +1702,16 @@ const GRAMATICA = [
             patron: "N1 と N2（と）どちらが いいですか／N1 が いいです",
             significado: "¿Cuál es mejor, N1 o N2? / Prefiero N1",
             forma: "N1 + と + N2 + (と) + どちらが + いいですか",
-              explicacion: "Se usa para pedir una recomendación entre dos opciones o expresar una preferencia. La respuesta puede ser directa (N1 が いいです) o comparativa ((A より) B のほうが...です). Si te gustan los dos, se responde どちらでもいいです o どちらでも好きです.",
+              explicacion: "Se usa para pedir una recomendación entre dos opciones o expresar una preferencia. La respuesta puede ser directa (N1 が いいです) o comparativa ((A より) B のほうが...です). Para decir que te gustan los dos, se usa どちらも (ej. どちらも好きです). Para decir que te da igual, se usa どちらでもいいです.",
               ejemplos: [
                 { jp: "コーヒーと紅茶[こうちゃ]とどちらがいいですか。", es: "¿Qué prefieres, café o té?" },
                 { jp: "紅茶[こうちゃ]がいいです。", es: "Prefiero el té." },
                 { jp: "AモデルとBモデルと、どちらが安[やす]いですか。", es: "¿Cuál es más barato, el modelo A o el B?" },
-                { jp: "Bモデルのほうが安[やす]いです。", es: "El modelo B es más barato." }
+                { jp: "Bモデルのほうが安[やす]いです。", es: "El modelo B es más barato." },
+                { jp: "犬[いぬ]と猫[ねこ]と、どちらが好[す]きですか。 → どちらも好[す]きです。", es: "¿Qué te gusta más, los perros o los gatos? → Me gustan los dos." }
               ],
               excepciones: "どちら es para dos opciones. Para tres o más, se usa どれ.",
-              errores: "Usar どれ para dos opciones."
+              errores: "Usar どれ para dos opciones. Usar どちらでも好きです para 'me gustan los dos' (lo natural es どちらも好きです)."
           },
           {
             id: "C7CP2",
@@ -1711,13 +1729,15 @@ const GRAMATICA = [
           },
           {
             id: "C7CP3",
-            patron: "S1（の中）で 何／どこ／だれ が 一番 イA／ナA ですか",
+            patron: "N（の中）で どれ／何／どこ／だれ が 一番 イA／ナA ですか",
             significado: "¿Qué/Dónde/Quién es el más... de...? / El más... es...",
-            forma: "S1 + の中で + Interrogativo + が + 一番 + Adjetivo + ですか / S2 + が + 一番 + Adjetivo + です",
-              explicacion: "Se usa para preguntar o afirmar el superlativo dentro de un grupo. La respuesta usa が para marcar el elemento que destaca. Con adjetivos な, se quita el な antes de です (一番きれいです). Con adjetivos い, se mantiene la い (一番高いです).",
+            forma: "N + の中で + Interrogativo + が + 一番 + Adjetivo + ですか / N + が + 一番 + Adjetivo + です",
+              explicacion: "Se usa para preguntar o afirmar el superlativo dentro de un grupo. どれ elige entre cosas concretas (estas, las ya mencionadas); 何 pregunta dentro de una categoría; どこ, lugares o tiendas; だれ, personas. La respuesta usa が para marcar el elemento que destaca. Con adjetivos な, se quita el な antes de です (一番きれいです). Con adjetivos い, se mantiene la い (一番高いです).",
               ejemplos: [
-                { jp: "スーパーの中[なか]で、何[なに]が一番[いちばん]好[す]きですか。", es: "¿Qué es lo que más te gusta del supermercado?" },
-                { jp: "アルディが一番[いちばん]好[す]きです。", es: "Lo que más me gusta es Aldi." },
+                { jp: "果物[くだもの]の中[なか]で、何[なに]が一番[いちばん]好[す]きですか。", es: "¿Qué fruta te gusta más?" },
+                { jp: "この中[なか]で、どれが一番[いちばん]安[やす]いですか。", es: "¿Cuál de estos es el más barato?" },
+                { jp: "スーパーの中[なか]で、どこが一番[いちばん]好[す]きですか。", es: "¿Qué supermercado te gusta más?" },
+                { jp: "アルディが一番[いちばん]好[す]きです。", es: "El que más me gusta es Aldi." },
                 { jp: "日本[にほん]で、どこが一番[いちばん]きれいですか。", es: "¿Qué lugar es el más bonito de Japón?" },
                 { jp: "京都[きょうと]が一番[いちばん]きれいです。", es: "Kioto es el más bonito." },
                 { jp: "クラスの中[なか]で、だれが一番[いちばん]背[せ]が高[たか]いですか。", es: "¿Quién es el más alto de la clase?" }
