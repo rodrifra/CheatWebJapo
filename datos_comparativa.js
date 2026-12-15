@@ -6,35 +6,35 @@ const COMPARATIVAS = [
       {
         id: "C3A1",
         diferencia: "Impresión visual directa. Se basa en lo que ves (adjetivos).",
-        ejemplo: { jp: "このケーキは美味[おい]しそうです。", es: "Parece delicioso por cómo se ve." }
+        ejemplo: { jp: "このケーキは美味[おい]し{そうです}。", es: "Parece delicioso por cómo se ve." }
       },
       {
         id: "C3A10",
         diferencia: "Apariencia de posibilidad. Parece factible por lo que ves o sabes (potencial + そう).",
-        ejemplo: { jp: "次[つぎ]の試験[しけん]はいい成績[せいせき]が取[と]れ{そうです}。", es: "Parece que podré sacar una buena nota en el próximo examen." }
+        ejemplo: { jp: "次[つぎ]の試験[しけん]はいい成績[せいせき]が取[と]{れそうです}。", es: "Parece que podré sacar una buena nota en el próximo examen." }
       },
       {
         id: "C3A3",
         diferencia: "Información de segunda mano. Lo has oído o leído.",
-        ejemplo: { jp: "明日[あした]は雨[あめ]が降[ふ]るそうです。", es: "Me han dicho que lloverá." }
+        ejemplo: { jp: "雨[あめ]が降[ふ]{るそうです}。", es: "Dicen que va a llover." }
       },
       {
         id: "C3A5",
         diferencia: "Inminencia. Parece que algo está a punto de ocurrir (verbos).",
-        ejemplo: { jp: "雨[あめ]が降[ふ]りそうです。", es: "Parece que va a llover ahora." }
+        ejemplo: { jp: "雨[あめ]が降[ふ]{りそうです}。", es: "Parece que va a llover." }
       },
       {
         id: "C3A6",
         diferencia: "Semejanza o conjetura. Se usa con sustantivos, adjetivos y verbos.",
         ejemplo: [
-          { jp: "彼[かれ]は子供[こども]みたいです。", es: "Parece un niño / Es como un niño." },
-          { jp: "雨[あめ]が降[ふ]ったみたいです。", es: "Parece que ha llovido." }
+          { jp: "彼[かれ]は子供[こども]{みたいです}。", es: "Parece un niño / Es como un niño." },
+          { jp: "雨[あめ]が降[ふ]った{みたいです}。", es: "Parece que ha llovido." }
         ]
       },
       {
         id: "C3A8",
         diferencia: "Posibilidad incierta. No estás seguro, es una suposición.",
-        ejemplo: { jp: "明日[あした]は雨[あめ]かもしれません。", es: "Puede que llueva, no estoy seguro." }
+        ejemplo: { jp: "明日[あした]は雨[あめ]{かもしれません}。", es: "Puede que llueva, no estoy seguro." }
       }
     ]
   },
@@ -108,30 +108,30 @@ const COMPARATIVAS = [
       {
         id: "C5C1",
         diferencia: "Consecuencia natural o inevitable. No admite peticiones.",
-        ejemplo: { jp: "このボタンを押[お]すと、ドアが開[あ]きます。", es: "Si presionas este botón, la puerta se abre." }
+        ejemplo: { jp: "このボタンを押[お]す{と}、ドアが開[あ]きます。", es: "Si presionas este botón, la puerta se abre." }
       },
       {
         id: "C5C2",
         diferencia: "Hipótesis versátil. Admite sugerencias y peticiones.",
         ejemplo: [
-          { jp: "雨[あめ]が降[ふ]ったら、行[い]きません。", es: "Si llueve, no iré." },
-          { jp: "駅[えき]に着[つ]いたら、電話[でんわ]してください。", es: "Cuando llegues a la estación, llámame." }
+          { jp: "雨[あめ]が降[ふ]っ{たら}、行[い]きません。", es: "Si llueve, no iré." },
+          { jp: "駅[えき]に着[つ]い{たら}、電話[でんわ]してください。", es: "Cuando llegues a la estación, llámame." }
         ]
       },
       {
         id: "C5C3",
         diferencia: "Toma como premisa lo que se acaba de decir o el tema (si se trata de…).",
-        ejemplo: { jp: "日本[にほん]に行[い]くなら、京都[きょうと]がおすすめです。", es: "Si vas a Japón, te recomiendo Kioto." }
+        ejemplo: { jp: "日本[にほん]に行[い]く{なら}、京都[きょうと]がおすすめです。", es: "Si vas a Japón, te recomiendo Kioto." }
       },
       {
         id: "C5F3",
         diferencia: "Suposición hipotética (si asumimos que...).",
-        ejemplo: { jp: "宝[たから]くじが当[あ]たったとしたら、何[なに]をしますか。", es: "Suponiendo que te toca la lotería, ¿qué harías?" }
+        ejemplo: { jp: "宝[たから]くじが当[あ]たっ{たとしたら}、何[なに]をしますか。", es: "Suponiendo que te toca la lotería, ¿qué harías?" }
       },
       {
         id: "C5F1",
         diferencia: "Condicional formal o condición necesaria (ば).",
-        ejemplo: { jp: "お金[かね]があれば、買[か]います。", es: "Si tengo dinero, lo compraré." }
+        ejemplo: { jp: "お金[かね]があ{れば}、買[か]います。", es: "Si tengo dinero, lo compraré." }
       }
     ]
   },
@@ -155,7 +155,11 @@ const COMPARATIVAS = [
       {
         id: "C4C5",
         diferencia: "Aunque / Incluso si. La condición no cambia el resultado.",
-        ejemplo: { jp: "高[たか]く{ても}、買[か]います。", es: "Aunque sea caro, lo compraré." }
+        ejemplo: [
+          { jp: "高[たか]く{ても}、買[か]います。", es: "Aunque sea caro, lo compraré." },
+          { jp: "雨[あめ]が降[ふ]っ{たら}、花火大会[はなびたいかい]は中止[ちゅうし]します。", es: "Si llueve, se suspenden los fuegos artificiales." },
+          { jp: "雨[あめ]が降[ふ]っ{ても}、花火大会[はなびたいかい]は中止[ちゅうし]しません。", es: "Aunque llueva, no se suspenden los fuegos artificiales." }
+        ]
       },
       {
         id: "C4C6",
@@ -173,21 +177,21 @@ const COMPARATIVAS = [
         dibujo: "toki-ru",
         patron: "V-る とき",
         diferencia: "La acción aún no se ha completado en ese momento.",
-        ejemplo: { jp: "日本[にほん]へ行[い]くとき、カメラを買[か]いました。", es: "Al ir a Japón (antes de llegar), compré una cámara." }
+        ejemplo: { jp: "日本[にほん]へ行[い]{くとき}、カメラを買[か]いました。", es: "Al ir a Japón (antes de llegar), compré una cámara." }
       },
       {
         id: "C3T4",
         dibujo: "toki-teiru",
         patron: "V-ている とき",
         diferencia: "La acción está en curso.",
-        ejemplo: { jp: "電車[でんしゃ]に乗[の]っているとき、音楽[おんがく]を聞[き]きます。", es: "Mientras voy en el tren, escucho música." }
+        ejemplo: { jp: "電車[でんしゃ]に乗[の]っ{ているとき}、音楽[おんがく]を聞[き]きます。", es: "Mientras voy en el tren, escucho música." }
       },
       {
         id: "C3T4",
         dibujo: "toki-ta",
         patron: "V-た とき",
         diferencia: "La acción ya se ha completado en ese momento.",
-        ejemplo: { jp: "日本[にほん]へ行[い]ったとき、カメラを買[か]いました。", es: "Cuando fui a Japón (ya allí), compré una cámara." }
+        ejemplo: { jp: "日本[にほん]へ行[い]{ったとき}、カメラを買[か]いました。", es: "Cuando fui a Japón (ya allí), compré una cámara." }
       }
     ]
   },
@@ -235,46 +239,53 @@ const COMPARATIVAS = [
       {
         id: "C1C1",
         diferencia: "Lista cerrada (A y B, y nada más).",
-        ejemplo: { jp: "パンと卵[たまご]を買[か]いました。", es: "Compré pan y huevos." }
+        ejemplo: { jp: "パン{と}卵[たまご]を買[か]いました。", es: "Compré pan y huevos." }
       },
       {
         id: "C1C2",
         diferencia: "Lista abierta (A, B, etcétera).",
-        ejemplo: { jp: "パンや卵[たまご]を買[か]いました。", es: "Compré pan, huevos, entre otras cosas." }
+        ejemplo: { jp: "パン{や}卵[たまご]を買[か]いました。", es: "Compré pan, huevos, entre otras cosas." }
       },
       {
         id: "C1C9",
         diferencia: "Lista abierta informal. También sirve para verbos.",
         ejemplo: [
-          { jp: "映画[えいが]を見[み]るとか、買[か]い物[もの]をするとかします。", es: "Hago cosas como ver películas o ir de compras." },
-          { jp: "パンとか卵[たまご]とかを買[か]いました。", es: "Compré pan, huevos y cosas así." }
+          { jp: "映画[えいが]を見[み]る{とか}、買[か]い物[もの]をする{とか}します。", es: "Hago cosas como ver películas o ir de compras." },
+          { jp: "パン{とか}卵[たまご]{とか}を買[か]いました。", es: "Compré pan, huevos y cosas así." }
         ]
       },
       {
         id: "C4L1",
         diferencia: "Lista de acciones representativas (hacer cosas como...).",
-        ejemplo: { jp: "日本[にほん]のクリスマスは、ケンタッキーを食[た]べたり、プレゼントをもらったりして、お祝[いわ]いします。", es: "En la Navidad japonesa se celebra comiendo pollo frito y recibiendo regalos, entre otras cosas." }
+        ejemplo: { jp: "日本[にほん]のクリスマスは、ケンタッキーを食[た]べ{たり}、プレゼントをもらっ{たりして}、お祝[いわ]いします。", es: "En la Navidad japonesa se celebra comiendo pollo frito y recibiendo regalos, entre otras cosas." }
       }
     ]
   },
   {
     bloque: "Partículas, listas y estados",
-    titulo: "Solo",
+    titulo: "Cantidad: も / だけ / しか",
     filas: [
+      {
+        id: "C7Q4",
+        diferencia: "La cantidad parece mucha.",
+        ejemplo: { jp: "今年[ことし]は3週間[しゅうかん]{も}休[やす]みがありました。", es: "¡Este año he tenido nada menos que tres semanas de vacaciones!" }
+      },
       {
         id: "C1C5",
         diferencia: "Solo neutral. No implica falta de otras cosas.",
         ejemplo: [
-          { jp: "水[みず]だけあります。", es: "Solo hay agua." },
-          { jp: "昨日[きのう]、3時間[じかん]だけ寝[ね]ました。", es: "Ayer solo dormí 3 horas. (Neutral)" }
+          { jp: "水[みず]{だけ}あります。", es: "Solo hay agua." },
+          { jp: "昨日[きのう]、3時間[じかん]{だけ}寝[ね]ました。", es: "Ayer solo dormí 3 horas. (Neutral)" },
+          { jp: "今年[ことし]は3週間[しゅうかん]{だけ}休[やす]みがありました。", es: "Este año he tenido tres semanas de vacaciones, sin más. (Neutral)" }
         ]
       },
       {
         id: "C1C6",
         diferencia: "Solo, con verbo negativo. Suele sugerir que es poco o insuficiente.",
         ejemplo: [
-          { jp: "水[みず]しかありません。", es: "No hay más que agua." },
-          { jp: "昨日[きのう]、3時間[じかん]にしか寝[ね]ませんでした。", es: "Ayer no dormí más que 3 horas. (Con queja/lamento)" }
+          { jp: "水[みず]{しかありません}。", es: "No hay más que agua." },
+          { jp: "昨日[きのう]、3時間[じかん]{しか}寝[ね]{ませんでした}。", es: "Ayer no dormí más que 3 horas. (Con queja/lamento)" },
+          { jp: "今年[ことし]は3週間[しゅうかん]{しか}休[やす]みがありません{でした}。", es: "Este año solo he tenido tres semanas. (Poco)" }
         ]
       }
     ]
@@ -286,26 +297,32 @@ const COMPARATIVAS = [
       {
         id: "C2T1",
         dibujo: "teiru-curso",
-        diferencia: "Acción en curso. Algo está ocurriendo ahora mismo.",
+        diferencia: "Acción en curso. Algo está ocurriendo ahora mismo. Sin matiz de intencionalidad.",
         ejemplo: { jp: "今[いま]、ご飯[はん]を食[た]べ{ています}。", es: "Ahora estoy comiendo." }
       },
       {
         id: "C2T2",
         dibujo: "teiru-estado",
-        diferencia: "Estado resultante. Resultado de un cambio previo.",
+        diferencia: "Estado resultante. Resultado de un cambio previo. No implica quién lo hizo ni si fue intencionado.",
         ejemplo: { jp: "ドアが開[あ]{いています}。", es: "La puerta está abierta." }
       },
       {
         id: "C2T5",
         dibujo: "tearu",
-        diferencia: "Estado intencionado. Alguien hizo algo con un propósito.",
+        diferencia: "Estado intencionado. Alguien hizo algo con un propósito y lo dejó así.",
         ejemplo: { jp: "ドアが開[あ]{けてあります}。", es: "La puerta está abierta (alguien la dejó así)." }
       },
       {
         id: "C2T6",
         dibujo: "teoku",
-        diferencia: "Acción preparatoria. Hacer algo de antemano.",
+        diferencia: "Acción preparatoria. Hacer algo de antemano para un propósito futuro.",
         ejemplo: { jp: "ホテルを予約[よやく]し{ておきます}。", es: "Reservaré el hotel de antemano." }
+      },
+      {
+        id: "C3C4",
+        dibujo: "tamama",
+        diferencia: "Estado que se mantiene. Transitivo (con agente: alguien lo dejó así) o intransitivo (sin agente explícito). A diferencia de てあります, no implica propósito; a menudo con てしまいました sugiere descuido o culpa.",
+        ejemplo: { jp: "テレビを{つけたまま}、寝[ね]て{しまいました}。", es: "Me quedé dormido con la tele encendida." }
       }
     ]
   },
@@ -316,17 +333,17 @@ const COMPARATIVAS = [
       {
         id: "C3H3",
         diferencia: "Deseo directo del hablante (quiero hacer).",
-        ejemplo: { jp: "日本[にほん]に行[い]きたいです。", es: "Quiero ir a Japón." }
+        ejemplo: { jp: "日本[にほん]に行[い]き{たいです}。", es: "Quiero ir a Japón." }
       },
       {
         id: "C3H4",
         diferencia: "Intención firme o plan (tengo la intención de).",
-        ejemplo: { jp: "来年[らいねん]、日本[にほん]へ行[い]くつもりです。", es: "Tengo la intención de ir a Japón el año que viene." }
+        ejemplo: { jp: "来年[らいねん]、日本[にほん]へ行[い]く{つもりです}。", es: "Tengo la intención de ir a Japón el año que viene." }
       },
       {
         id: "C3H5",
         diferencia: "Intención en desarrollo (estoy pensando en).",
-        ejemplo: { jp: "来年[らいねん]、日本[にほん]へ行[い]こうと思[おも]っています。", es: "Estoy pensando en ir a Japón el año que viene." }
+        ejemplo: { jp: "来年[らいねん]、日本[にほん]へ行[い]{こうと思[おも]っています}。", es: "Estoy pensando en ir a Japón el año que viene." }
       }
     ]
   },
@@ -337,12 +354,17 @@ const COMPARATIVAS = [
       {
         id: "C3H6",
         diferencia: "Para que / De modo que. Con verbos no voluntarios o negativos.",
-        ejemplo: { jp: "日本語[にほんご]が分[わ]かるように、勉強[べんきょう]します。", es: "Estudio para poder entender el japonés." }
+        ejemplo: { jp: "日本語[にほんご]が分[わ]かる{ように}、勉強[べんきょう]します。", es: "Estudio para poder entender el japonés." }
       },
       {
         id: "C3H7",
         diferencia: "Para / Con el fin de. Con verbos de acción voluntaria.",
-        ejemplo: { jp: "日本[にほん]に留学[りゅうがく]するために、お金[かね]を貯[た]めています。", es: "Estoy ahorrando para estudiar en Japón." }
+        ejemplo: { jp: "日本[にほん]に留学[りゅうがく]する{ために}、お金[かね]を貯[た]めています。", es: "Estoy ahorrando para estudiar en Japón." }
+      },
+      {
+        id: "C3H9",
+        diferencia: "Para qué sirve algo o cuánto cuesta (いい, 便利, 使う, かかる).",
+        ejemplo: { jp: "このナイフはパンを切[き]る{のに}便利[べんり]です。", es: "Este cuchillo es útil para cortar pan." }
       }
     ]
   },
@@ -353,25 +375,40 @@ const COMPARATIVAS = [
       {
         id: "C3C1",
         diferencia: "Cambio de estado natural o conversión.",
-        ejemplo: { jp: "寒[さむ]くなりました。", es: "Ha empezado a hacer frío." }
+        ejemplo: { jp: "寒[さむ]{くなりました}。", es: "Ha empezado a hacer frío." }
       },
       {
         id: "C3C2",
         diferencia: "Cambio de hábito o capacidad (llegar a poder/hacer).",
-        ejemplo: { jp: "日本語[にほんご]が話[はな]せるようになりました。", es: "He llegado a poder hablar japonés." }
+        ejemplo: { jp: "日本語[にほんご]が話[はな]せる{ようになりました}。", es: "He llegado a poder hablar japonés." }
+      },
+      {
+        id: "C3H8",
+        diferencia: "Esfuerzo que mantienes: procuras hacerlo.",
+        ejemplo: { jp: "毎日[まいにち]、歩[ある]く{ようにしています}。", es: "Procuro caminar todos los días." }
+      },
+      {
+        id: "C3C6",
+        diferencia: "Dejar de hacer / Ya no poder hacer (cambio negativo).",
+        ejemplo: { jp: "テレビが壊[こわ]れて、見[み]られ{なくなりました}。", es: "La tele se rompió y ya no se puede ver." }
       },
       {
         id: "C3C3",
         diferencia: "Decisión propia (しました) vs decisión externa (なりました).",
         ejemplo: [
-          { jp: "毎日[まいにち]、勉強[べんきょう]することにしました。", es: "He decidido estudiar todos los días." },
-          { jp: "大阪[おおさか]に行[い]くことになりました。", es: "Se ha decidido que voy a Osaka." }
+          { jp: "毎日[まいにち]、勉強[べんきょう]する{ことにしました}。", es: "He decidido estudiar todos los días." },
+          { jp: "大阪[おおさか]に行[い]く{ことになりました}。", es: "Se ha decidido que voy a Osaka." }
         ]
       },
       {
         id: "C3C7",
         diferencia: "Transformación intencionada. El sujeto cambia algo.",
-        ejemplo: { jp: "部屋[へや]を綺麗[きれい]にします。", es: "Voy a limpiar la habitación." }
+        ejemplo: { jp: "部屋[へや]を綺麗[きれい]{にします}。", es: "Voy a limpiar la habitación." }
+      },
+      {
+        id: "C3C8",
+        diferencia: "Pasa a serlo; no se destaca quién lo hace (にします: alguien lo transforma o le da ese uso).",
+        ejemplo: { jp: "ペットボトルが服[ふく]{になりました}。", es: "Las botellas de plástico se convirtieron en ropa." }
       }
     ]
   },
@@ -411,7 +448,7 @@ const COMPARATIVAS = [
         patron: "Persona + と + 人数 + で",
         diferencia: "El contador va después de と. Incluye al hablante en la cuenta.",
         ejemplo: {
-          jp: "妹[いもうと]と2人[ふたり]で、京都[きょうと]に来[き]ました。",
+          jp: "妹[いもうと]{と}2人[ふたり]{で}、京都[きょうと]に来[き]ました。",
           es: "Mi hermana menor y yo (2 personas en total) vinimos a Kioto."
         }
       },
@@ -420,7 +457,7 @@ const COMPARATIVAS = [
         patron: "Persona + 人数 + と",
         diferencia: "El contador va antes de と. No incluye al hablante en la cuenta (se suma aparte).",
         ejemplo: {
-          jp: "妹[いもうと]2人[ふたり]と、京都[きょうと]に来[き]ました。",
+          jp: "妹[いもうと]2人[ふたり]{と}、京都[きょうと]に来[き]ました。",
           es: "Mis dos hermanas menores y yo (3 personas en total) vinimos a Kioto."
         }
       }
@@ -435,7 +472,7 @@ const COMPARATIVAS = [
         patron: "N1 と N2 と どちらが〜ですか",
         diferencia: "Dos opciones. Se usa どちら (o どっち en informal).",
         ejemplo: {
-          jp: "コーヒーと紅茶[こうちゃ]と、どちらがいいですか。",
+          jp: "コーヒーと紅茶[こうちゃ]と、{どちら}がいいですか。",
           es: "¿Qué prefieres, café o té? (Solo dos opciones)"
         }
       },
@@ -443,36 +480,108 @@ const COMPARATIVAS = [
         patron: "N の中で 何が一番〜ですか",
         diferencia: "Dentro de una categoría, sin opciones concretas delante. Se usa 何.",
         ejemplo: {
-          jp: "果物[くだもの]の中[なか]で、何[なに]が一番[いちばん]好[す]きですか。",
+          jp: "果物[くだもの]の中[なか]で、{何[なに]}が一番[いちばん]好[す]きですか。",
           es: "¿Qué fruta te gusta más?"
         }
       },
       {
         id: "C7CP3",
-        patron: "N の中で どれが一番〜ですか",
+        patron: "N の中で {どれ}が一番〜ですか",
         diferencia: "Tres o más opciones (cosas). Se usa どれ.",
         ejemplo: {
-          jp: "この中[なか]で、どれが一番[いちばん]安[やす]いですか。",
+          jp: "この中[なか]で、{どれ}が一番[いちばん]安[やす]いですか。",
           es: "¿Cuál es el más barato de estos? (Tres o más cosas)"
         }
       },
       {
         id: "C7CP3",
-        patron: "N の中で どこが一番〜ですか",
+        patron: "N の中で {どこ}が一番〜ですか",
         diferencia: "Tres o más opciones (lugares). Se usa どこ.",
         ejemplo: {
-          jp: "日本[にほん]で、どこが一番[いちばん]きれいですか。",
+          jp: "日本[にほん]で、{どこ}が一番[いちばん]きれいですか。",
           es: "¿Qué lugar es el más bonito de Japón? (Tres o más lugares)"
         }
       },
       {
         id: "C7CP3",
-        patron: "N の中で だれが一番〜ですか",
+        patron: "N の中で {だれ}が一番〜ですか",
         diferencia: "Tres o más opciones (personas). Se usa だれ.",
         ejemplo: {
-          jp: "クラスの中[なか]で、だれが一番[いちばん]背[せ]が高[たか]いですか。",
+          jp: "クラスの中[なか]で、{だれ}が一番[いちばん]背[せ]が高[たか]いですか。",
           es: "¿Quién es el más alto de la clase? (Tres o más personas)"
         }
+      }
+    ]
+  },
+  {
+    bloque: "Partículas, listas y estados",
+    titulo: "Para: にとって / ために",
+    filas: [
+      {
+        id: "C3H12",
+        patron: "N にとって",
+        diferencia: "Punto de vista: para quién algo es así.",
+        ejemplo: { jp: "私[わたし]{にとって}、ペットは家族[かぞく]と同[おな]じです。", es: "Para mí, las mascotas son como de la familia." }
+      },
+      {
+        id: "C3H7",
+        patron: "N のために",
+        diferencia: "Beneficio o propósito: por quién o para qué se hace.",
+        ejemplo: { jp: "お母[かあ]さんは子供[こども]の{ために}ケーキを作[つく]りました。", es: "La madre hizo un pastel para su hijo." }
+      }
+    ]
+  },
+  {
+    bloque: "Cortesía",
+    titulo: "Keigo: a quién se eleva",
+    filas: [
+      {
+        id: "C8S2",
+        patron: "尊敬語[そんけいご]（sonkeigo）",
+        diferencia: "Eleva la acción de la persona de la que se habla.",
+        dibujo: "sonkei",
+        ejemplo: { jp: "先生[せんせい]がそう{おっしゃいました}。", es: "Lo ha dicho el profesor." }
+      },
+      {
+        id: "C8K4",
+        patron: "謙譲語[けんじょうご]（kenjougo）",
+        diferencia: "Rebaja la acción propia (modestia) ante la persona respetada.",
+        dibujo: "kenjou",
+        ejemplo: { jp: "私[わたし]は先生[せんせい]にそう{申[もう]し上[あ]げました}。", es: "Se lo he dicho al profesor." }
+      },
+      {
+        id: "C4F1",
+        patron: "丁寧語[ていねいご]（teineigo）",
+        diferencia: "La cortesía se decide por quién te escucha, no por quién recibe o recibió la acción. Se combina con las otras dos.",
+        dibujo: "teinei",
+        ejemplo: { jp: "私[わたし]は友達[ともだち]にそう{言[い]いました}。", es: "Se lo he dicho a mi amigo." }
+      }
+    ]
+  },
+  {
+    bloque: "Dar y recibir",
+    titulo: "内／外: quién da a quién",
+    filas: [
+      {
+        id: "C6D6",
+        patron: "外→内 くれる",
+        diferencia: "Sujeto: alguien de fuera. Recibo yo o los míos.",
+        dibujo: "kureru",
+        ejemplo: { jp: "友達[ともだち]が私[わたし]にプレゼントを{くれました}。", es: "Mi amigo me hizo un regalo." }
+      },
+      {
+        id: "C6D1",
+        patron: "内→外 あげる",
+        diferencia: "Sujeto: yo o los míos. Recibe alguien de fuera.",
+        dibujo: "ageru",
+        ejemplo: { jp: "私[わたし]は友達[ともだち]にプレゼントを{あげました}。", es: "Le hice un regalo a mi amigo." }
+      },
+      {
+        id: "C6D2",
+        patron: "内←外 もらう",
+        diferencia: "Sujeto: quien recibe.",
+        dibujo: "morau",
+        ejemplo: { jp: "私[わたし]は友達[ともだち]にプレゼントを{もらいました}。", es: "Recibí un regalo de mi amigo." }
       }
     ]
   }

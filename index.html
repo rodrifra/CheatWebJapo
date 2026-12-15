@@ -182,10 +182,12 @@
   .cmp-link { display: block; margin-top: 0.8rem; font-size: 0.85rem; }
   .cmp-mark { background: none; color: var(--accent-jp); font-weight: 700; border-bottom: 2px solid var(--accent-jp); }
   .cmp-vista { display: block; margin: 0 0 1rem auto; }
-  .dibujo { max-width: 480px; margin-bottom: 0.8rem; padding: 0.7rem; border: 1px solid var(--border); border-radius: 10px; text-align: center; }
+  .dibujo { max-width: 480px; margin: 0 auto 0.8rem; padding: 0.7rem; border: 1px solid var(--border); border-radius: 10px; text-align: center; }
   .dibujo svg { display: block; width: 100%; }
   #cmpVistaBtn { display: none; position: absolute; right: 1rem; top: 1rem; }
-  .flujo { display: grid; grid-template-columns: 6rem 1fr 6rem; gap: 0.6rem; align-items: center; max-width: 480px; margin: 0.8rem 0 1.2rem; text-align: center; color: var(--text-primary); }
+  /* Rótulos del esquema centrados con los dibujos */
+  .rule-examples-title:has(+ .flujo), .flujo ~ .rule-example-es { max-width: 480px; margin-left: auto; margin-right: auto; }
+  .flujo { display: grid; grid-template-columns: 6rem 1fr 6rem; gap: 0.6rem; align-items: center; max-width: 480px; margin: 0.8rem auto 1.2rem; text-align: center; color: var(--text-primary); }
   .flujo-quien { border: 1px solid var(--border-strong); border-radius: 8px; padding: 0.4rem; }
   .flujo-quien.sujeto { border: 2px solid var(--accent-jp); font-weight: 700; }
   .flujo-flecha { position: relative; border-bottom: 2px solid var(--text-muted); }
@@ -283,6 +285,8 @@
     <button class="conj-btn" onclick="showConjMain('potencial', this)">Forma potencial</button>
     <button class="conj-btn" onclick="showConjMain('volitiva', this)">Forma volitiva</button>
     <button class="conj-btn" onclick="showConjMain('pasiva', this)">Forma pasiva</button>
+    <button class="conj-btn" onclick="showConjMain('imperativa', this)">Forma imperativa</button>
+    <button class="conj-btn" onclick="showConjMain('ba', this)">Forma ば (Condicional)</button>
   </div>
 
   <!-- CONTENEDOR: FORMA て -->
@@ -371,6 +375,10 @@
         • 食べます → 食べません<br>
         • します → しません<br>
         • 来ます → 来ません (きます → きません)</p>
+      </div>
+      <div class="conj-group">
+        <h3>Equivalencia con ないです</h3>
+        <p>• 食べません → <span class="example-jp">食べないです</span><br>• しません → <span class="example-jp">しないです</span><br>• ありません → <span class="example-jp">ないです</span><br>ません es más formal que ないです.</p>
       </div>
     </div>
 
@@ -492,6 +500,10 @@
         <p>• Presente: 静かじゃない (o ではない)<br>
         • Pasado: 静かじゃなかった (o ではなかった)</p>
       </div>
+      <div class="conj-group">
+        <h3>Formas corteses</h3>
+        <p>• 高くない → <span class="example-jp">高くないです / 高くありません</span><br>• 高くなかった → <span class="example-jp">高くなかったです / 高くありませんでした</span><br>• 静かじゃない → <span class="example-jp">静かじゃないです / 静かじゃありません</span><br>• 静かじゃなかった → <span class="example-jp">静かじゃなかったです / 静かじゃありませんでした</span></p>
+      </div>
     </div>
   </div>
 
@@ -579,6 +591,11 @@
       • <strong>Invitación:</strong> ～ましょう (Vamos a...)<br>
       • <strong>Voluntad:</strong> ～ようとしています (Estoy intentando...)</p>
     </div>
+    <div class="conj-group">
+      <h3>Proponer: formal e informal</h3>
+      <p>• <span class="example-jp">明日みんなでピクニックをしましょう！</span> (formal)<br>
+• <span class="example-jp">明日みんなでピクニックをしよう！</span> (informal)</p>
+    </div>
   </div>
 
   <!-- CONTENEDOR: FORMA PASIVA -->
@@ -614,6 +631,138 @@
       <p>El agente que realiza la acción lleva <strong>に</strong> (o によって en contextos formales).<br>
       • 先生[せんせい]に褒[ほ]められました (Fui elogiado por el profesor).<br>
       • 雨[あめ]に降[ふ]られました (Me llovió encima - pasiva de sufrimiento).</p>
+    </div>
+  </div>
+
+  <!-- CONTENEDOR: FORMA IMPERATIVA -->
+  <div class="conj-content" id="conj-main-ba">
+    <div class="conj-sub-buttons">
+      <button class="conj-sub-btn active" onclick="showSubConj('ba', 'afirmativa', this)">Afirmativa</button>
+      <button class="conj-sub-btn" onclick="showSubConj('ba', 'negativa', this)">Negativa</button>
+    </div>
+
+    <div class="conj-sub-content active" id="conj-ba-afirmativa">
+      <div class="conj-group">
+        <h3>Verbos Grupo 1 (Godan): u → e + ば</h3>
+        <p>• 住む → <span class="example-jp">住めば</span><br>
+• 帰る → <span class="example-jp">帰れば</span></p>
+      </div>
+      <div class="conj-group">
+        <h3>Grupo 2 (Ichidan): る → れば</h3>
+        <p>• 食べる → <span class="example-jp">食べれば</span><br>
+• できる → <span class="example-jp">できれば</span></p>
+      </div>
+      <div class="conj-group">
+        <h3>Grupo 3 (Irregulares)</h3>
+        <p>• する → <span class="example-jp">すれば</span><br>
+• 来る → <span class="example-jp">来れば (くれば)</span></p>
+      </div>
+      <div class="conj-group">
+        <h3>Adjetivos い: い → ければ</h3>
+        <p>• 高い → <span class="example-jp">高ければ</span><br>
+• いい → <span class="example-jp">よければ</span></p>
+      </div>
+      <div class="conj-group">
+        <h3>Adjetivos な y sustantivos: なら(ば)</h3>
+        <p>• 静かな → <span class="example-jp">静かなら</span><br>
+• 明日 → <span class="example-jp">明日なら</span></p>
+        <p>En registro formal también <span class="example-jp">であれば</span>.</p>
+      </div>
+      <div class="conj-group">
+        <h3>Ejemplos</h3>
+        <p>• <span class="example-jp">もっと広い部屋が見つかれば、引っ越します。</span> Si encontrase una habitación más grande, me mudaría.<br>
+• <span class="example-jp">日本語をたくさん練習すれば、上手になります。</span> Si practicas mucho japonés, mejorarás.<br>
+• <span class="example-jp">入場料がもっと安ければ、毎日ディズニーランドに行きたいです。</span> Si la entrada fuera más barata, querría ir a Disneyland cada día.<br>
+• <span class="example-jp">明日なら、時間があります。</span> Si es mañana, tengo tiempo.</p>
+        <p>Uso y límites: V-ば <button class="cmp-btn" onclick="modalFicha('C5F1')">⇄ ficha</button> · ば／なければ <button class="cmp-btn" onclick="modalFicha('C3T7')">⇄ ficha</button></p>
+      </div>
+    </div>
+
+    <div class="conj-sub-content" id="conj-ba-negativa">
+      <div class="conj-group">
+        <h3>Verbos: ない → なければ</h3>
+        <p>• 住まない → <span class="example-jp">住まなければ</span><br>
+• しない → <span class="example-jp">しなければ</span><br>
+• 来ない → <span class="example-jp">来なければ (こなければ)</span><br>
+• ない (ある) → <span class="example-jp">なければ</span></p>
+        <p>En el habla, <span class="example-jp">なければ → なきゃ</span>.</p>
+      </div>
+      <div class="conj-group">
+        <h3>Adjetivos い: くない → くなければ</h3>
+        <p>• 高くない → <span class="example-jp">高くなければ</span><br>
+• よくない → <span class="example-jp">よくなければ</span></p>
+      </div>
+      <div class="conj-group">
+        <h3>Adjetivos な y sustantivos: じゃなければ</h3>
+        <p>• 静かじゃない → <span class="example-jp">静かじゃなければ</span><br>
+• 明日じゃない → <span class="example-jp">明日じゃなければ</span></p>
+        <p>Más formal: <span class="example-jp">でなければ</span>.</p>
+      </div>
+      <div class="conj-group">
+        <h3>Ejemplos</h3>
+        <p>• <span class="example-jp">薬を飲まなければ、よくなりません。</span> Si no tomas la medicina, no mejorarás.<br>
+• <span class="example-jp">高くなければ、買いたいです。</span> Si no es caro, quiero comprarlo.</p>
+        <p>Uso y límites: V-ば <button class="cmp-btn" onclick="modalFicha('C5F1')">⇄ ficha</button> · ば／なければ <button class="cmp-btn" onclick="modalFicha('C3T7')">⇄ ficha</button></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="conj-content" id="conj-main-imperativa">
+    <div class="conj-sub-buttons">
+      <button class="conj-sub-btn active" onclick="showSubConj('imperativa', 'afirmativa', this)">Afirmativa</button>
+      <button class="conj-sub-btn" onclick="showSubConj('imperativa', 'negativa', this)">Negativa</button>
+    </div>
+
+    <div class="conj-sub-content active" id="conj-imperativa-afirmativa">
+      <div class="conj-group">
+        <h3>Verbos Grupo 1 (Godan)</h3>
+        <p>Se cambia la vocal final <strong>u</strong> por <strong>e</strong>.<br>
+        • 買う → <span class="example-jp">買え</span><br>
+        • 書く → <span class="example-jp">書け</span><br>
+        • 話す → <span class="example-jp">話せ</span><br>
+        • 待つ → <span class="example-jp">待て</span><br>
+        • 死ぬ → <span class="example-jp">死ね</span><br>
+        • 遊ぶ → <span class="example-jp">遊べ</span><br>
+        • 読む → <span class="example-jp">読め</span><br>
+        • 帰る → <span class="example-jp">帰れ</span></p>
+      </div>
+
+      <div class="conj-group">
+        <h3>Grupo 2 (Ichidan)</h3>
+        <p>Se quita <strong>る</strong> y se añade <strong>ろ</strong>.<br>
+        • 食べる → <span class="example-jp">食べろ</span><br>
+        • 見る → <span class="example-jp">見ろ</span></p>
+      </div>
+
+      <div class="conj-group">
+        <h3>Grupo 3 (Irregulares)</h3>
+        <p>• <span class="example-jp">する → しろ</span> (o せよ en formal)<br>
+        • <span class="example-jp">来る → 来い (こい)</span></p>
+      </div>
+
+      <div class="conj-group">
+        <h3>Uso</h3>
+        <p>Es una orden directa, muy brusca. Se usa en:</p>
+        <p>• Emergencias: <span class="example-jp">逃げろ！</span> (¡Huye!)<br>
+        • Órdenes militares o deportivas: <span class="example-jp">走れ！</span> (¡Corre!)<br>
+        • Ánimos y eslóganes: <span class="example-jp">頑張れ！</span> (¡Ánimo!).</p>
+        <p><strong>Aviso:</strong> en el habla cotidiana tiene una marca fuertemente masculina. Las mujeres rara vez la usan en conversación normal; prefieren <span class="example-jp">〜て</span> (informal) o <span class="example-jp">〜てください</span> (educado). En emergencias, deportes o lenguaje escrito es neutra.</p>
+      </div>
+    </div>
+
+    <div class="conj-sub-content" id="conj-imperativa-negativa">
+      <div class="conj-group">
+        <h3>Regla General (Todos los grupos)</h3>
+        <p>Se usa la forma diccionario + <strong>な</strong>. Es una prohibición brusca.<br>
+        • 行く → <span class="example-jp">行くな</span> (No vayas)<br>
+        • 食べる → <span class="example-jp">食べるな</span> (No comas)<br>
+        • する → <span class="example-jp">するな</span> (No lo hagas)<br>
+        • 来る → <span class="example-jp">来るな (くるな)</span> (No vengas)</p>
+      </div>
+      <div class="conj-group">
+        <h3>Alternativa educada</h3>
+        <p>Para prohibiciones educadas se usa <span class="example-jp">〜ないでください</span> <button class="cmp-btn" onclick="modalFicha('C2P3')">⇄ ficha</button> o <span class="example-jp">〜てはいけません</span> <button class="cmp-btn" onclick="modalFicha('C2PM2')">⇄ ficha</button>.</p>
+      </div>
     </div>
   </div>
 </div>

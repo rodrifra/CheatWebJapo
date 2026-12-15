@@ -168,7 +168,7 @@ const GRAMATICA = [
             ejemplos: [
               { jp: "水[みず]しかありません。", es: "Solo hay agua. (Nada más que agua)" },
               { jp: "日本語[にほんご]しか話[はな]せません。", es: "Solo puedo hablar japonés." },
-              { jp: "昨日[きのう]、3時間[じかん]にしか寝[ね]ませんでした。", es: "Ayer no dormí más que 3 horas. (Con queja/lamento)" }
+              { jp: "昨日[きのう]、3時間[じかん]しか寝[ね]ませんでした。", es: "Ayer no dormí más que 3 horas. (Con queja/lamento)" }
             ],
             excepciones: "Siempre debe ir con una negación al final de la oración.",
             errores: "Usar しか con verbo afirmativo: ✗ 水しかあります → ✓ 水しかありません."
@@ -261,14 +261,14 @@ const GRAMATICA = [
             id: "C2T2",
             patron: "V-て います (Estado resultante)",
             significado: "Estar en un estado (Resultado)",
-            forma: "Verbo intransitivo en forma て + います",
-              explicacion: "Indica el estado resultante de una acción o un estado continuo. Se usa con verbos intransitivos.",
+            forma: "Verbo en forma て + います (sobre todo intransitivos de cambio)",
+              explicacion: "Indica el estado resultante de una acción o un estado continuo. Se usa sobre todo con intransitivos de cambio (開く, つく, 壊れる) y también con algunos transitivos (知る, 持つ, 着る, かける).",
               ejemplos: [
                 { jp: "私[わたし]は東京[とうきょう]に住[す]んでいます。", es: "Vivo en Tokio. (Estado)" },
                 { jp: "窓[まど]が開[あ]いています。", es: "La ventana está abierta. (Estado)" }
               ],
-              excepciones: "No confundir con la acción en curso. Se usa con verbos que indican un cambio de estado.",
-              errores: "Usarlo con verbos transitivos para indicar estado."
+              excepciones: "Con la mayoría de transitivos, V-ています indica acción en curso (ドアを開けています). Para el estado resultante de una acción deliberada se usa V-てあります.",
+              errores: "Confundir 開いています (está abierta) con 開けています (la está abriendo o la mantiene abierta, según el contexto)."
           },
           {
             id: "C2T3",
@@ -306,7 +306,7 @@ const GRAMATICA = [
                 { jp: "ドアが開[あ]けてあります。", es: "La puerta está abierta (alguien la abrió y la dejó así)." },
                 { jp: "壁[かべ]に地図[ちず]が貼[は]ってあります。", es: "El mapa está pegado en la pared (alguien lo pegó)." }
               ],
-              excepciones: "Se usa casi exclusivamente con verbos transitivos. No se puede usar con verbos intransitivos (ej. ✗ 窓が開いてあります).",
+              excepciones: "Se usa casi exclusivamente con verbos transitivos (ej. ドアを開ける → ドアが開けてあります). No se puede usar con verbos intransitivos (ej. ✗ 窓が開いてあります).",
               errores: "Confundirlo con 〜ています (que indica un estado natural o acción en curso)."
           },
           {
@@ -490,13 +490,14 @@ const GRAMATICA = [
         usos: [
           {
             id: "C2PM1",
-            patron: "N でも いいですか / V-ても いいですか",
+            patron: "N でも いいですか / V-ても いいですか / V-ても 大丈夫です",
             significado: "¿Está bien si...? / ¿Puedo...?",
             forma: "Sustantivo + でも いいですか / Verbo en forma て + も いいですか",
-              explicacion: "Se usa para pedir permiso de forma educada.",
+              explicacion: "てもいい se usa para pedir permiso de forma educada o decir que algo es aceptable. ても大丈夫 indica que no hay problema.",
               ejemplos: [
                 { jp: "写真[しゃしん]を撮[と]ってもいいですか。", es: "¿Puedo tomar fotos?" },
-                { jp: "ここに座[すわ]ってもいいですか。", es: "¿Puedo sentarme aquí?" }
+                { jp: "ここに座[すわ]ってもいいですか。", es: "¿Puedo sentarme aquí?" },
+                { jp: "残業[ざんぎょう]が少[すこ]しあっても大丈夫[だいじょうぶ]です。", es: "Aunque tenga que hacer algunas horas extra, no pasa nada." }
               ],
               excepciones: "En tono informal: 〜てもいい？",
               errores: "Usarlo para pedir un objeto."
@@ -578,9 +579,11 @@ const GRAMATICA = [
               ejemplos: [
                 { jp: "明日[あした]、早[はや]く起[お]きなければなりません。", es: "Mañana tengo que levantarme temprano." },
                 { jp: "薬[くすり]を飲[の]まなくてはいけません。", es: "Tengo que tomar la medicina." },
-                { jp: "宿題[しゅくだい]をしなければなりません。", es: "Tengo que hacer los deberes." }
+                { jp: "宿題[しゅくだい]をしなければなりません。", es: "Tengo que hacer los deberes." },
+                { jp: "明日[あした]までに漢字[かんじ]を100個[こ]覚[おぼ]えなくちゃいけないんです！", es: "¡Es que tengo que aprenderme 100 kanji para mañana!" },
+                { jp: "エスターさんを見習[みなら]わなきゃ。", es: "Tengo que aprender de Esther." }
               ],
-              excepciones: "En lenguaje hablado se acorta a なきゃ o なくちゃ: 行かなきゃ ('tengo que ir').",
+              excepciones: "En lenguaje hablado, なければ se acorta a なきゃ y なくては a なくちゃ, solos (行かなきゃ) o con segunda parte (なきゃならない, なくちゃいけない). También es muy habitual ないといけない: 行かないといけない.",
               errores: "Confundirlo con なくても いいです ('no hace falta'): 行かなくてもいいです no significa 'tengo que ir'."
           }
         ]
@@ -641,10 +644,41 @@ const GRAMATICA = [
               explicacion: "El sufijo さ se añade a adjetivos para crear sustantivos que expresan la cualidad o el grado de ese adjetivo.",
               ejemplos: [
                 { jp: "この本[ほん]の面白[おもしろ]さは、登場人物[とうじょうじんぶつ]です。", es: "La parte interesante de este libro son los personajes." },
-                { jp: "この仕事[しごと]の大変[たいへん]さが分[わ]かります。", es: "Entiendo lo duro de este trabajo." }
+                { jp: "この仕事[しごと]の大変[たいへん]さが分[わ]かります。", es: "Entiendo lo duro de este trabajo." },
+                { jp: "初[はじ]めて食[た]べたパエリアのおいしさに涙[なみだ]が出[で]ました。", es: "Se me saltaron las lágrimas de lo buena que estaba la primera paella que probé." },
+                { jp: "ルールの簡単[かんたん]さがサッカー人気[にんき]の理由[りゆう]の一[ひと]つです。", es: "La sencillez de las reglas es una de las razones de la popularidad del fútbol." }
               ],
-              excepciones: "No se usa con sustantivos.",
+              excepciones: "No se usa con sustantivos. いい es irregular: よさ. Aquello que se describe se une con の: ルールの簡単さ.",
               errores: "Usar さ con sustantivos: ✗ 学生さ."
+          },
+          {
+            id: "C3N5",
+            patron: "N と／で／へ／から／まで ＋ の ＋ N",
+            significado: "Modificar un sustantivo con una partícula",
+            forma: "Sustantivo + と／で／へ／から／まで + の + Sustantivo",
+            explicacion: "Para que un sustantivo con partícula modifique a otro sustantivo se añade の. Así se conserva el matiz de la partícula: con, en, hacia, de parte de, hasta.",
+            ejemplos: [
+              { jp: "友達[ともだち]との約束[やくそく]があるんです。", es: "Es que he quedado con un amigo." },
+              { jp: "日本[にほん]での思[おも]い出[で]は忘[わす]れられません。", es: "No puedo olvidar los recuerdos de Japón." },
+              { jp: "サンタさんへのお願[ねが]いは秘密[ひみつ]です。", es: "Lo que le he pedido a Papá Noel es un secreto." },
+              { jp: "それはおばあさんからの手紙[てがみ]でした。", es: "Era una carta de la abuela." },
+              { jp: "日本[にほん]からスペインまでの飛行時間[ひこうじかん]が分[わ]かりません。", es: "No sé cuánto dura el vuelo de Japón a España." }
+            ],
+            excepciones: "に no se une con の: se cambia por へ (サンタさんへのお願い). が y を desaparecen y queda solo の.",
+            errores: "✗ サンタさんにのお願い."
+          },
+          {
+            id: "C3N6",
+            patron: "N1 の N2（同じ人・物）",
+            significado: "N2, que es mi / el N1",
+            forma: "Relación o categoría + の + nombre",
+            explicacion: "の une dos sustantivos que se refieren a lo mismo: el primero dice qué relación tiene. うちの equivale a 私の al hablar de la propia familia.",
+            ejemplos: [
+              { jp: "息子[むすこ]の田中[たなか]です。", es: "Es Tanaka, mi hijo." },
+              { jp: "うちの息子[むすこ]は大学生[だいがくせい]です。", es: "Mi hijo es universitario." }
+            ],
+            excepciones: "",
+            errores: ""
           }
         ]
       },
@@ -669,13 +703,13 @@ const GRAMATICA = [
             id: "C3C2",
             patron: "V-る ように なりました",
             significado: "Haber llegado a poder hacer... / Haberse acostumbrado a...",
-            forma: "Verbo en forma diccionario + ように なりました",
-              explicacion: "Indica un cambio de estado o hábito a lo largo del tiempo.",
+            forma: "Verbo en forma diccionario (incluido el potencial) + ように なりました",
+              explicacion: "Indica un cambio de estado o hábito a lo largo del tiempo. Con un verbo en forma potencial (V-られる / V-れる), indica que se ha llegado a poder hacer algo (por ejemplo, 食べられるようになりました, 乗れるようになりました).",
               ejemplos: [
                 { jp: "日本語[にほんご]が話[はな]せるようになりました。", es: "He llegado a poder hablar japonés." },
-                { jp: "子供[こども]の時[とき]は、野菜[やさい]が好[す]きじゃなかったですが、今[いま]は食[た]べるようになりました。", es: "Cuando era niño no me gustaban las verduras, pero ahora he llegado a comerlas." },
-
-                { jp: "毎朝[まいあさ]、走[はし]るようになりました。", es: "He empezado a correr cada mañana." }
+                { jp: "毎朝[まいあさ]、走[はし]るようになりました。", es: "He empezado a correr cada mañana." },
+                { jp: "病気[びょうき]がよくなって、何[なん]でも食[た]べられるようになりました。", es: "Me curé y ahora puedo comer de todo. (Potencial afirmativo)" },
+                { jp: "車[くるま]の免許[めんきょ]を取[と]って、車[くるま]に乗[の]れるようになりました。", es: "Saqué el carnet y ya puedo conducir. (Potencial afirmativo)" }
               ],
               excepciones: "Para cambios de estado físico o de adjetivos se usa 〜く/〜に なりました.",
               errores: "Usarlo con verbos en forma ます: ✗ 話しますようになりました."
@@ -698,13 +732,15 @@ const GRAMATICA = [
             patron: "V-た まま です",
             significado: "Dejar algo como está / Hacer algo sin cambiar el estado",
             forma: "Verbo en forma た + まま",
-              explicacion: "Indica que se realiza una acción sin cambiar el estado resultante de una acción anterior.",
+              explicacion: "Indica que se realiza una acción sin cambiar el estado resultante de una acción anterior. Con verbos transitivos (como 開ける, つける) implica que alguien hizo la acción y la dejó así. Con verbos intransitivos (como 開く, つく) implica que el estado ocurrió sin un agente explícito.",
               ejemplos: [
-                { jp: "窓[まど]を開[あ]けたまま、寝[ね]ました。", es: "Dormí con la ventana abierta." },
-                { jp: "電気[でんき]をつけたまま、出[で]かけました。", es: "Salí con la luz encendida." }
+                { jp: "窓[まど]を開[あ]けたまま、寝[ね]ました。", es: "Dormí con la ventana abierta. (Transitivo: alguien la abrió)" },
+                { jp: "電気[でんき]をつけたまま、出[で]かけました。", es: "Salí con la luz encendida. (Transitivo)" },
+                { jp: "テレビをつけたまま、寝[ね]てしまいました。", es: "Me quedé dormido con la tele encendida." },
+                { jp: "会議室[かいぎしつ]の電気[でんき]がついたままでした。", es: "La luz de la sala de reuniones estaba encendida. (Intransitivo: sin agente explícito)" }
               ],
-              excepciones: "Se usa con verbos transitivos (acción consciente). Si el estado es natural, se usa 〜ています.",
-              errores: "Usarlo con verbos intransitivos: ✗ 窓が開いたまま."
+              excepciones: "Con verbos intransitivos, no hay agente explícito. Si el estado es natural, se usa 〜ています.",
+              errores: "Usar を con verbos intransitivos: ✗ 窓を開いたまま → ✓ 窓が開いたまま. Usar が con verbos transitivos: ✗ 窓が開けたまま → ✓ 窓を開けたまま."
           },
           {
             id: "C3C5",
@@ -721,13 +757,16 @@ const GRAMATICA = [
           },
           {
             id: "C3C6",
-            patron: "V-なく なりました (Cambio negativo)",
-            significado: "Dejar de hacer... / Ya no hacer...",
-            forma: "Verbo en forma ない (sin い) + く + なりました",
-              explicacion: "Indica un cambio de estado en el que una acción que antes se realizaba ha dejado de hacerse.",
+            patron: "V-なく なりました / V-られなく なりました",
+            significado: "Dejar de hacer... / Ya no poder hacer...",
+            forma: "Verbo en forma ない (sin い) + く + なりました / Verbo en potencial negativo (sin い) + く + なりました",
+              explicacion: "Indica un cambio de estado en el que una acción que antes se realizaba ha dejado de hacerse. Con el potencial negativo (V-られなくなります), indica que algo que antes se podía hacer ya no se puede (por rotura, vejez, etc.). También se usa en condicional con たら (V-られなくなったら): si deja de poder hacerse...",
               ejemplos: [
                 { jp: "最近[さいきん]、肉[にく]を食[た]べなくなりました。", es: "Últimamente he dejado de comer carne." },
-                { jp: "エアコンが動[うご]かなくなってしまいました。", es: "El aire acondicionado ha dejado de funcionar (y qué fastidio). (Combinación con てしまう)" },
+                { jp: "エアコンが動[うご]かなくなってしまいました。", es: "El aire acondicionado ha dejado de funcionar (y qué fastidio)." },
+                { jp: "テレビが壊[こわ]れて、見[み]られなくなりました。", es: "La tele se rompió y ya no se puede ver." },
+                { jp: "スーツが着[き]られなくなりました。", es: "Ya no puedo ponerme el traje." },
+                { jp: "このパソコンが使[つか]えなくなったら、新[あたら]しく買[か]いたいです。", es: "Si este ordenador deja de funcionar, quiero comprar uno nuevo." }
               ],
               excepciones: "Para cambios en adjetivos い, se usa 〜く なりました.",
               errores: "Usar la forma diccionario con なく: ✗ 食べるなくなりました."
@@ -735,12 +774,14 @@ const GRAMATICA = [
           {
             id: "C3C7",
             patron: "N1 を N2 に します",
-            significado: "Convertir N1 en N2 / Hacer N1 como N2",
+            significado: "Convertir N1 en N2 / Usar N1 como N2",
             forma: "Sustantivo 1 + を + Sustantivo 2 + に + します",
-              explicacion: "Indica que alguien (el sujeto) cambia o transforma algo (N1) en otra cosa (N2). Es una acción intencionada.",
+              explicacion: "Indica que alguien (el sujeto) cambia o transforma algo (N1) en otra cosa (N2). Es una acción intencionada. Sirve para transformar algo (una corbata en un bolso) o para darle ese uso (una sudadera como almohada).",
               ejemplos: [
                 { jp: "部屋[へや]を綺麗[きれい]にします。", es: "Voy a limpiar la habitación." },
-                { jp: "この本[ほん]を日本語[にほんご]に翻訳[ほんやく]します。", es: "Voy a traducir este libro al japonés." }
+                { jp: "この本[ほん]を日本語[にほんご]に翻訳[ほんやく]します。", es: "Voy a traducir este libro al japonés." },
+                { jp: "優子[ゆうこ]さんはネクタイをバッグにしました。", es: "Yuko convirtió una corbata en un bolso." },
+                { jp: "飛行機[ひこうき]に乗[の]っているとき、フーディーを枕[まくら]にしました。", es: "En el avión usé la sudadera como almohada." }
               ],
               excepciones: "También se usa para pedir algo en un restaurante: コーヒーにします.",
               errores: "Usar が en lugar de を: ✗ 部屋が綺麗にします."
@@ -753,7 +794,8 @@ const GRAMATICA = [
               explicacion: "Indica que algo (N1) se transforma en otra cosa (N2) de forma natural.",
               ejemplos: [
                 { jp: "氷[こおり]が水[みず]になりました。", es: "El hielo se convirtió en agua." },
-                { jp: "来月[らいげつ]、20歳[さい]になります。", es: "El mes que viene cumpliré 20 años." }
+                { jp: "来月[らいげつ]、20歳[さい]になります。", es: "El mes que viene cumpliré 20 años." },
+                { jp: "ペットボトルが服[ふく]になりました。", es: "Las botellas de plástico se convirtieron en ropa." }
               ],
               excepciones: "La diferencia con を に します es que aquí no hay un 'alguien' haciendo la acción.",
               errores: "Usar を en lugar de が: ✗ 氷を水になりました."
@@ -944,14 +986,17 @@ const GRAMATICA = [
           },
           {
             id: "C3H5",
-            patron: "V-(よ) うと おもっています",
+            patron: "V-(よ) うと おもっています／おもいます",
             significado: "Estoy pensando en hacer...",
             forma: "Verbo en forma volitiva + と 思っています",
               explicacion: "Expresa una intención o un plan que el hablante está considerando.",
               ejemplos: [
-                { jp: "来年[らいねん]、日本[にほん]へ行[い]こうと思[おも]っています。", es: "Estoy pensando en ir a Japón el año que viene." }
+                { jp: "来年[らいねん]、日本[にほん]へ行[い]こうと思[おも]っています。", es: "Estoy pensando en ir a Japón el año que viene." },
+                { jp: "大学[だいがく]を卒業[そつぎょう]したら、日本[にほん]に留学[りゅうがく]しようと思[おも]っています。", es: "Cuando termine la universidad, pienso estudiar en Japón." },
+                { jp: "実[じつ]は、新[あたら]しいマンションを買[か]おうと思[おも]っているんです。", es: "La verdad es que estoy pensando en comprar un piso nuevo." },
+                { jp: "今日[きょう]は渋谷[しぶや]スクランブル交差点[こうさてん]を見[み]に行[い]こうと思[おも]います。", es: "Hoy creo que iré a ver el cruce de Shibuya." }
               ],
-              excepciones: "〜ようと思います es más inmediato.",
+              excepciones: "と思います suena a decisión tomada ahora o hace poco y es solo para el hablante. と思っています es una intención que ya se venía teniendo y puede usarse con terceros.",
               errores: "Usar la forma diccionario."
           },
           {
@@ -964,7 +1009,8 @@ const GRAMATICA = [
                 { jp: "日本語[にほんご]が分[わ]かるように、毎日[まいにち]勉強[べんきょう]します。", es: "Estudio todos los días para poder entender el japonés." },
                 { jp: "風邪[かぜ]をひかないように、気[き]をつけてください。", es: "Por favor, ten cuidado para no resfriarte." },
                 { jp: "七夕[たなばた]のとき、いいことがありますように、願[ねが]います。", es: "En Tanabata, rezo para que pasen cosas buenas." },
-                { jp: "試験[しけん]に合格[ごうかく]しますように！", es: "¡Que apruebes el examen! (Deseo)" }
+                { jp: "試験[しけん]に合格[ごうかく]しますように！", es: "¡Que apruebes el examen! (Deseo)" },
+                { jp: "日本[にほん]で働[はたら]けるように、日本語[にほんご]を勉強[べんきょう]しています。", es: "Estudio japonés para poder trabajar en Japón. (ように = con verbo no voluntario como 働ける)" }
               ],
               excepciones: "Para verbos de acción voluntaria (como 'ir' o 'comer'), se usa ために en lugar de ように. Con ように, el verbo que va antes de ように suele ser no voluntario o potencial (分かる, 見える, 話せる) o ir en negativo (ひかない). En los deseos, después va un verbo como 祈る o 願う.",
               errores: "Usar ように con verbos de acción voluntaria: ✗ 日本に行くように、お金を貯めます → ✓ 日本に行くために、お金を貯めます."
@@ -990,7 +1036,8 @@ const GRAMATICA = [
               explicacion: "Expresa un esfuerzo continuo o un hábito.",
               ejemplos: [
                 { jp: "毎日[まいにち]、野菜[やさい]を食[た]べるようにしています。", es: "Todos los días procuro comer verduras." },
-                { jp: "健康[けんこう]のために、お酒[さけ]を飲[の]まないようにしています。", es: "Por mi salud, procuro no beber alcohol." }
+                { jp: "健康[けんこう]のために、お酒[さけ]を飲[の]まないようにしています。", es: "Por mi salud, procuro no beber alcohol." },
+                { jp: "日本[にほん]で働[はたら]くために、日本語[にほんご]を勉強[べんきょう]するようにしています。", es: "Para trabajar en Japón, procuro estudiar japonés. (ために = propósito firme; ようにしています = esfuerzo continuo)" }
               ],
               excepciones: "Si quieres decir 'haz un esfuerzo por...', se usa 〜ようにしてください.",
               errores: "Usar la forma て directa."
@@ -999,14 +1046,16 @@ const GRAMATICA = [
             id: "C3H9",
             patron: "V-る のに いいです／つかいます／…",
             significado: "Es bueno para... / Se usa para...",
-            forma: "Verbo en forma diccionario + のに + いいです",
-              explicacion: "Expresa el propósito o la utilidad de algo.",
+            forma: "Verbo en forma diccionario + のに + いいです／つかいます／便利です",
+              explicacion: "Expresa el propósito o la utilidad de algo. Se usa con verbos en forma diccionario y, a diferencia de ために, indica la utilidad de un objeto o método, no un propósito personal. Lo que decide es lo que sigue: のに pide utilidad o coste (いい, 便利, 使う, 必要, かかる); si sigue una acción que haces, se usa ために.",
               ejemplos: [
                 { jp: "このナイフは野菜[やさい]を切[き]るのにいいです。", es: "Este cuchillo es bueno para cortar verduras." },
-                { jp: "このアプリは日本語[にほんご]を勉強[べんきょう]するのに使[つか]います。", es: "Uso esta aplicación para estudiar japonés." }
+                { jp: "このアプリは日本語[にほんご]を勉強[べんきょう]するのに使[つか]います。", es: "Uso esta aplicación para estudiar japonés." },
+                { jp: "ゴミを減[へ]らすのにいいです。", es: "Es bueno para reducir la basura." },
+                { jp: "スペインのお土産[みやげ]を探[さが]すのに便利[べんり]です。", es: "Es útil para buscar souvenirs de España." }
               ],
-              excepciones: "En este uso, のに va precedido siempre de un verbo en forma diccionario.",
-              errores: "Usar la forma た."
+              excepciones: "En este uso, のに va precedido siempre de un verbo en forma diccionario. Si la segunda parte es una acción que haces con ese objetivo, se usa ために (家を買うために働きます), no のに.",
+              errores: "Usar la forma た o ます antes de のに: ✗ 野菜を切ったのにいいです → ✓ 野菜を切るのにいいです. Usar のに para propósito personal: ✗ 家を買うのに、毎日働いています → ✓ 家を買うために、毎日働いています."
           },
           {
             id: "C3H10",
@@ -1022,6 +1071,33 @@ const GRAMATICA = [
               ],
               excepciones: "Se pueden conjugar como adjetivos い (書きにくかったです). Con そうです de apariencia se quita la い (食べにくそうです: parece difícil de comer); si se mantiene, pasa a ser rumor (食べにくいそうです: dicen que es difícil de comer).",
               errores: "Usar la forma diccionario: ✗ 書くにくい → ✓ 書きにくい."
+          },
+          {
+            id: "C3H11",
+            patron: "V-て みます／みたいです",
+            significado: "Probar a hacer algo / Querer probar a...",
+            forma: "Verbo en forma て + みます",
+              explicacion: "Hacer algo para ver cómo es o qué pasa. Con みたい expresa ganas de probarlo.",
+              ejemplos: [
+                { jp: "この料理[りょうり]を食[た]べてみます。", es: "Voy a probar este plato." },
+                { jp: "金沢[かなざわ]の忍者寺[にんじゃでら]は面白[おもしろ]いかもしれませんから、行[い]ってみたいです。", es: "El templo ninja de Kanazawa puede que sea interesante, así que quiero ir a verlo." }
+              ],
+              excepciones: "みます va en kana: aquí no significa 'mirar'.",
+              errores: "Escribirlo con kanji: ✗ 食べて見ます → ✓ 食べてみます."
+          },
+          {
+            id: "C3H12",
+            patron: "N にとって（は）",
+            significado: "Para... (desde su punto de vista)",
+            forma: "Sustantivo + にとって / にとっては",
+            explicacion: "Marca desde qué punto de vista se valora algo. Lo que sigue suele ser una valoración o una definición.",
+            ejemplos: [
+              { jp: "ベジマイトは、私[わたし]にとって懐[なつ]かしいオーストラリアの味[あじ]なんです。", es: "El Vegemite es para mí el sabor nostálgico de Australia." },
+              { jp: "私[わたし]にとって日本語[にほんご]のクラスはスペイン語[ご]を勉強[べんきょう]できる場所[ばしょ]です。皆[みな]さん、ありがとう！", es: "Para mí la clase de japonés es el lugar donde puedo estudiar español. ¡Gracias a todos!" },
+              { jp: "私[わたし]にとって、ペットは家族[かぞく]と同[おな]じです。", es: "Para mí, las mascotas son como de la familia." }
+            ],
+            excepciones: "No confundir con のために, que indica en beneficio o con el propósito de quién se hace algo.",
+            errores: "✗ 私のために、ペットは家族と同じです。 ✗ お母さんは子供にとってケーキを作りました。"
           },
         ]
       },
@@ -1059,10 +1135,12 @@ const GRAMATICA = [
             patron: "S (ふつうけい) そうです (Rumor)",
             significado: "Dicen que... / Se rumorea que...",
             forma: "Verbo/Adjetivo/Sustantivo en forma llana + そうです",
-              explicacion: "Transmite información que has oído o leído.",
+              explicacion: "Transmite información que has oído o leído. Con sustantivos y adjetivos な en presente afirmativo, se usa だそうです. Con verbos y adjetivos い, se usa la forma llana directamente.",
               ejemplos: [
                 { jp: "明日[あした]は雨[あめ]が降[ふ]るそうです。", es: "Dicen que mañana lloverá." },
-                { jp: "彼[かれ]は学生[がくせい]だそうです。", es: "Dicen que él es estudiante." }
+                { jp: "彼[かれ]は学生[がくせい]だそうです。", es: "Dicen que él es estudiante." },
+                { jp: "これは日本[にほん]で一番[いちばん]古[ふる]いマンガだそうです。", es: "Dicen que este es el manga más antiguo de Japón." },
+                { jp: "寿司[すし]は冬[ふゆ]に食[た]べるとおいしいそうです。", es: "Dicen que el sushi está delicioso cuando se come en invierno." }
               ],
               excepciones: "Si la información es fiable, puedes usar 〜ということです.",
               errores: "Confundirlo con la apariencia."
@@ -1076,23 +1154,29 @@ const GRAMATICA = [
               ejemplos: [
                 { jp: "雨[あめ]が降[ふ]りそうです。", es: "Parece que va a llover." },
                 { jp: "このケーキは美味[おい]しそうな N ですね。", es: "Este pastel parece delicioso. (Modificador de N: そうな)" },
-                { jp: "今[いま]にも泣[な]きそうな顔[かお]をしています。", es: "Tiene una cara como si fuera a llorar en cualquier momento. (Modificador de N: そうな)" }
+                { jp: "今[いま]にも泣[な]きそうな顔[かお]をしています。", es: "Tiene una cara como si fuera a llorar en cualquier momento. (Modificador de N: そうな)" },
+                { jp: "日本語[にほんご]のクラスに遅[おく]れそうです。", es: "Parece que voy a llegar tarde a clase de japonés." }
               ],
               excepciones: "No confundir con el rumor (〜そうです con forma llana: 降るそうです).",
               errores: "Usar la forma diccionario antes de そうです para apariencia: ✗ 降るそうです (esto es rumor)."
           },
           {
             id: "C3A6",
-            patron: "N2 みたいな N1 ／ N1 は N2 みたいです",
+            patron: "N／V／イA／ナA みたいです ／ N みたいな N ／ S1はS2がS3みたいです",
             significado: "Parecer / Ser como...",
-            forma: "Sustantivo + みたいな + Sustantivo / Sustantivo + みたいです",
-              explicacion: "Se usa para hacer una comparación o decir que algo se parece a otra cosa.",
+            forma: "Sustantivo / ナA (sin だ) / forma simple de verbo o イA + みたいです ／ N みたいな N",
+              explicacion: "Expresa semejanza (con sustantivos) o una conjetura a partir de indicios. Registro coloquial. En S1はS2がS3みたい, S2 indica en qué aspecto S1 se parece a S3.",
               ejemplos: [
                 { jp: "彼[かれ]は子供[こども]みたいです。", es: "Él parece un niño." },
-                { jp: "まるで夢[ゆめ]みたいな話[はなし]ですね。", es: "Es una historia como un sueño, ¿verdad?" }
+                { jp: "まるで夢[ゆめ]みたいな話[はなし]ですね。", es: "Es una historia como un sueño, ¿verdad?" },
+                { jp: "雨[あめ]が降[ふ]ったみたいです。", es: "Parece que ha llovido." },
+                { jp: "この部屋[へや]は静[しず]かみたいです。", es: "Parece que esta habitación es tranquila." },
+                { jp: "私[わたし]はわさびやマスタードみたいな辛[から]い食[た]べ物[もの]が苦手[にがて]です。", es: "No se me dan bien las comidas picantes como el wasabi o la mostaza." },
+                { jp: "ベジマイトは見[み]た目[め]がジャムみたいです。", es: "El Vegemite parece mermelada por su aspecto." },
+                { jp: "柴犬[しばいぬ]は性格[せいかく]が猫[ねこ]みたいです。", es: "El shiba inu tiene un carácter como de gato." }
               ],
-              excepciones: "En lugar de みたい, se puede usar よう (formal) o らしい (rumor).",
-              errores: "Usar みたい con adjetivos o verbos."
+              excepciones: "よう es más formal y cambia la unión: 子供のようだ, 静かなようだ. らしい se usa para lo que se ha oído (rumor).",
+              errores: "Poner だ antes de みたい (✗ 静かだみたい) o の tras el sustantivo (✗ 子供のみたい, con este sentido)."
           },
           {
             id: "C3A7",
@@ -1119,8 +1203,9 @@ const GRAMATICA = [
                 { jp: "彼[かれ]はもう帰[かえ]ったかもしれません。", es: "Puede que él ya se haya ido a casa." },
                 { jp: "彼[かれ]はもう帰[かえ]ったかもしれない。", es: "Puede que él ya se haya ido a casa."},
                 { jp: "今日[きょう]は遅[おそ]くなるかも。", es: "Puede que hoy llegue tarde."},
+                { jp: "この画家[がか]は一番[いちばん]有名[ゆうめい]かもしれません。", es: "Puede que este pintor sea el más famoso." }
               ],
-              excepciones: "",
+              excepciones: "Con adjetivos な y sustantivos se quita な／だ: 有名かもしれません (✗ 有名だかもしれません).",
               errores: "Usar la forma cortés antes de かもしれません."
           },
           {
@@ -1145,7 +1230,11 @@ const GRAMATICA = [
               ejemplos: [
                 { jp: "この本[ほん]は私[わたし]にも読[よ]めそうです。", es: "Este libro parece que yo también puedo leerlo." },
                 { jp: "次[つぎ]の試験[しけん]はいい成績[せいせき]が取[と]れそうです。", es: "Parece que podré sacar una buena nota en el próximo examen." },
-                { jp: "だれでも100点[てん]が取[と]れそうなテストを考[かんが]えました。", es: "Pensé en un examen que cualquiera pareciera poder aprobar con 100 puntos." }
+                { jp: "だれでも100点[てん]が取[と]れそうなテストを考[かんが]えました。", es: "Pensé en un examen que cualquiera pareciera poder aprobar con 100 puntos." },
+                { jp: "次[つぎ]の試験[しけん]は、いい成績[せいせき]が取[と]れそうです。", es: "Parece que sacaré buena nota en el próximo examen." },
+                { jp: "誕生日[たんじょうび]に新[あたら]しいパソコンを買[か]ってもらえそうです。", es: "Parece que me comprarán un ordenador por mi cumpleaños." },
+                { jp: "これは私[わたし]にも読[よ]めそうな本[ほん]です。", es: "Este es un libro que parece que hasta yo podré leer." },
+                { jp: "誰[だれ]でも100点[てん]が取[と]れそうな日本語[にほんご]のテストを考[かんが]えました。", es: "He ideado un examen de japonés en el que parece que cualquiera puede sacar un 100." }
               ],
               excepciones: "La forma そうな se usa para modificar sustantivos (読めそうな本).",
               errores: "Usar la forma diccionario en lugar del potencial (✗ 読むそうです)."
@@ -1168,7 +1257,10 @@ const GRAMATICA = [
               explicacion: "Indica causa o razón. Es más subjetivo que ので y se usa mucho para dar excusas o justificar una opinión personal.",
               ejemplos: [
                 { jp: "時間[じかん]がないから、行[い]きません。", es: "Como no tengo tiempo, no voy." },
-                { jp: "美味[おい]しいから、食[た]べてみてください。", es: "Como está delicioso, pruébalo." }
+                { jp: "美味[おい]しいから、食[た]べてみてください。", es: "Como está delicioso, pruébalo." },
+                { jp: "駅[えき]が近[ちか]くて便利[べんり]だから、そのマンションにしました。", es: "Como la estación está cerca y es cómodo, me decidí por ese piso." },
+                { jp: "昨日[きのう]ドーナツを食[た]べ過[す]ぎたから、今[いま]は甘[あま]いものは食[た]べたくないです。", es: "Como ayer me pasé con los donuts, ahora no quiero comer dulce." },
+                { jp: "駅[えき]は少[すこ]し遠[とお]いけど、いい家[いえ]があったから、決[き]めました。", es: "La estación está un poco lejos, pero había una buena casa, así que me decidí." }
               ],
               excepciones: "Puede ir al final de la frase para dar una excusa.",
               errores: "Usar から para causas objetivas en lenguaje escrito formal."
@@ -1188,14 +1280,15 @@ const GRAMATICA = [
           },
           {
             id: "C4C3",
-            patron: "イA-いけど／ナA-だけど／N だけど、イA／ナA／…",
+            patron: "V／イA けど／ナA・N だけど、S2",
             significado: "Pero / Aunque... (Coloquial)",
-            forma: "Adjetivo い + けど / Adjetivo な (sin な) + だけど / Sustantivo + だけど",
+            forma: "Verbo o adjetivo い en forma simple + けど / ナA (sin な) o sustantivo + だけど / cortés: ですけど, ますけど",
               explicacion: "Conecta dos oraciones contrastantes. Es la versión informal de 'が'.",
               ejemplos: [
                 { jp: "この部屋[へや]は広[ひろ]いけど、古[ふる]いです。", es: "Esta habitación es amplia, pero es vieja." },
                 { jp: "彼[かれ]は静[しず]かだけど、面白[おもしろ]いです。", es: "Él es tranquilo, pero es interesante." },
-                { jp: "学生[がくせい]だけど、お金[かね]がありません。", es: "Soy estudiante, pero no tengo dinero." }
+                { jp: "学生[がくせい]だけど、お金[かね]がありません。", es: "Soy estudiante, pero no tengo dinero." },
+                { jp: "ワンピースのドラマは面白[おもしろ]いけど、漫画[まんが]と違[ちが]うから、まあまあですね。", es: "La serie de One Piece es entretenida, pero como es distinta del manga, está regular." }
               ],
               excepciones: "En lenguaje formal, se usa が en lugar de けど.",
               errores: "Olvidar el だ en adjetivos な y sustantivos."
@@ -1215,18 +1308,23 @@ const GRAMATICA = [
           },
           {
             id: "C4C5",
-            patron: "イA-くても／なくても＿＿＿ ／ ナA／N でも／じゃなくても＿＿＿",
+            patron: "V-ても／イA-くても／ナA・N でも＿＿＿（否定：〜なくても）",
             significado: "Aunque... / Incluso si...",
-            forma: "Adjetivo い (quitar い) + くても / Adjetivo な + でも / Sustantivo + でも",
+            forma: "Verbo en forma て + も / イA (quitar い) + くても / ナA (sin な) o sustantivo + でも",
               explicacion: "Expresa una condición que no cambia el resultado de la segunda parte.",
               ejemplos: [
                 { jp: "高[たか]くても、買[か]います。", es: "Aunque sea caro, lo compraré." },
                 { jp: "雨[あめ]でも、試合[しあい]をします。", es: "Aunque llueva, jugaremos el partido." },
                 { jp: "安[やす]くなくても、いい物[もの]は買[か]います。", es: "Aunque no sea barato, compro las cosas buenas." },
                 { jp: "便利[べんり]でも、高[たか]いのは買[か]いません。", es: "Aunque sea práctico, no compro lo caro." },
-                { jp: "有名[ゆうめい]じゃなくても、おいしい店[みせ]はたくさんあります。", es: "Aunque no sean famosos, hay muchos restaurantes buenos." }
+                { jp: "有名[ゆうめい]じゃなくても、おいしい店[みせ]はたくさんあります。", es: "Aunque no sean famosos, hay muchos restaurantes buenos." },
+                { jp: "雨[あめ]が降[ふ]っても、洗濯[せんたく]します。", es: "Aunque llueva, haré la colada." },
+                { jp: "安[やす]くても、私[わたし]はグループ旅行[りょこう]が嫌[きら]いです。", es: "Aunque sean baratos, no me gustan los viajes en grupo." },
+                { jp: "便利[べんり]でも、パソコンを使[つか]いません。", es: "Aunque sea práctico, no uso el ordenador." },
+                { jp: "日曜日[にちようび]でも、働[はたら]きます。", es: "Aunque sea domingo, trabajo." },
+                { jp: "雨[あめ]が降[ふ]っても、花火大会[はなびたいかい]は中止[ちゅうし]しません。", es: "Aunque llueva, no se suspenden los fuegos artificiales." }
               ],
-              excepciones: "Forma negativa: 〜なくても.",
+              excepciones: "いい es irregular: よくても. Negativo: V-なくても, イA-くなくても, ナA・N じゃなくても (coloquial) o でなくても (más formal).",
               errores: "Usar la forma normal con ても: ✗ 高いても."
           },
           {
@@ -1241,6 +1339,19 @@ const GRAMATICA = [
               ],
               excepciones: "Con sustantivos y adjetivos な en presente afirmativo se usa なのに.",
               errores: "Usarlo para simples contrastes sin emoción (para eso se usa が o けど)."
+          },
+          {
+            id: "C4C7",
+            patron: "S けど／ですが／て……",
+            significado: "Frase inacabada",
+            forma: "Oración + けど / ですが, o forma て (también なくて), sin oración principal",
+            explicacion: "Se deja sin decir lo que el interlocutor puede deducir. Con けど o ですが suele esperarse una respuesta o ayuda; con て queda en el aire una queja o preocupación.",
+            ejemplos: [
+              { jp: "いろいろ探[さが]しているんですけど……。", es: "Estoy buscando por todas partes, pero..." },
+              { jp: "うちの子[こ]が勉強[べんきょう]しなくて……。", es: "Es que mi hijo no estudia..." }
+            ],
+            excepciones: "ですが suena más formal que けど.",
+            errores: "Pensar que falta algo: la frase es correcta así."
           },
         ]
       },
@@ -1276,13 +1387,14 @@ const GRAMATICA = [
           },
           {
             id: "C4L3",
-            patron: "S（forma llana）と いっていました",
+            patron: "S（forma llana）と／って いっていました",
             significado: "Dijo que... / Estaba diciendo que...",
-            forma: "Oración en forma llana + と 言っていました",
-              explicacion: "Transmite lo que otra persona dijo.",
+            forma: "Oración en forma llana + と (o って en informal) + 言っていました",
+              explicacion: "Transmite lo que otra persona dijo. En el habla coloquial, と se sustituye por って.",
               ejemplos: [
                 { jp: "田中[たなか]さんは明日[あした]来[く]ると言[い]っていました。", es: "Tanaka dijo que vendría mañana." },
-                { jp: "先生[せんせい]は試験[しけん]は難[むずか]しいと言[い]っていました。", es: "El profesor dijo que el examen sería difícil." }
+                { jp: "先生[せんせい]は試験[しけん]は難[むずか]しいと言[い]っていました。", es: "El profesor dijo que el examen sería difícil." },
+                { jp: "テレビで面白[おもしろ]い試合[しあい]になるって言[い]っていましたよ。", es: "En la tele decían que sería un partido interesante. (Informal: って)" }
               ],
               excepciones: "Para citas directas, se usa 「...」と言いました.",
               errores: "Usar la forma cortés antes de と."
@@ -1322,7 +1434,8 @@ const GRAMATICA = [
               explicacion: "Se usa para dar una explicación, justificar una situación o pedir contexto. A menudo se usa cuando la situación requiere una explicación (como disculparse o informar de algo que no es obvio). En habla coloquial se usa んだ o んだよ.",
               ejemplos: [
                 { jp: "エアコンが動[うご]かなくなったんです。", es: "Es que el aire acondicionado ha dejado de funcionar." },
-                { jp: "どうしたんですか？", es: "¿Qué te pasa? / ¿Qué ha ocurrido?" }
+                { jp: "どうしたんですか？", es: "¿Qué te pasa? / ¿Qué ha ocurrido?" },
+                { jp: "実[じつ]は明日[あした]の試合[しあい]、行[い]けなくなったんです。", es: "En realidad, no puedo ir al partido de mañana." }
               ],
               excepciones: "Con adjetivos な y sustantivos, se añade な (ej. 学生なんです).",
               errores: "Usarlo en respuestas neutras donde no se requiere explicación."
@@ -1352,16 +1465,32 @@ const GRAMATICA = [
           {
             id: "C4F2",
             patron: "＿＿＿ないです／＿＿＿ありません",
-            significado: "Negación (informal / formal)",
-            forma: "Verbo en forma ない + です / Verbo en forma ます (sin ます) + ません",
-              explicacion: "Repaso de las dos formas de negar.",
+            significado: "Negación cortés (〜ないです / 〜ません)",
+            forma: "Verbo: forma ない + です / ます → ません. イA: くないです / くありません. ナA・N: じゃないです / じゃありません. Pasado: なかったです / ませんでした; con adjetivos y sustantivos, なかったです / ありませんでした",
+              explicacion: "Las formas con ないです son algo más coloquiales; las formas con ません son más formales. ありません equivale a ないです.",
               ejemplos: [
                 { jp: "肉[にく]を食[た]べないです。", es: "No como carne. (ないです)" },
                 { jp: "今日[きょう]は時間[じかん]がありません。", es: "Hoy no tengo tiempo." },
-                { jp: "彼[かれ]は先生[せんせい]じゃありません。", es: "Él no es profesor." }
+                { jp: "彼[かれ]は先生[せんせい]じゃありません。", es: "Él no es profesor." },
+                { jp: "ラーメンは毎日[まいにち]食[た]べても飽[あ]きないです。", es: "No me canso del ramen aunque lo coma a diario." },
+                { jp: "子供[こども]の時[とき]から、タマネギが好[す]きじゃなかったです。", es: "Desde pequeño no me gustaba la cebolla." },
+                { jp: "子供[こども]の時[とき]から、タマネギが好[す]きじゃありませんでした。", es: "Desde pequeño no me gustaba la cebolla. (Más formal)" }
               ],
               excepciones: "ありません es la forma negativa de あります.",
               errores: "Mezclar formas: ✗ 食べませんです."
+          },
+          {
+            id: "C4F3",
+            patron: "〜くないですか／〜すぎませんか",
+            significado: "¿No te parece que...? (opinión suave)",
+            forma: "イA-くないですか / イA・ナA・V + すぎませんか",
+            explicacion: "Pregunta en negativo para dar una opinión con suavidad y buscar el acuerdo del interlocutor.",
+            ejemplos: [
+              { jp: "うどんは外国[がいこく]の人[ひと]には、味[あじ]が薄[うす]くないですか。", es: "¿No les resulta el udon un poco soso a los extranjeros?" },
+              { jp: "スペインは、晩[ばん]ご飯[はん]の時間[じかん]が遅[おそ]すぎませんか。", es: "¿No se cena demasiado tarde en España?" }
+            ],
+            excepciones: "すぎる se conjuga como un verbo del grupo 2: すぎません, no すぎくない.",
+            errores: "Entenderla como una negación: 薄くないですか sugiere que sí está soso."
           }
         ]
       }
@@ -1395,10 +1524,11 @@ const GRAMATICA = [
               explicacion: "El condicional más versátil. Se puede usar con intenciones, sugerencias o peticiones en la segunda parte.",
               ejemplos: [
                 { jp: "雨[あめ]が降[ふ]ったら、行[い]きません。", es: "Si llueve, no iré." },
-                { jp: "時間[じかん]があったら、映画[えいが]を見[み]ましょう。", es: "Si tienes tiempo, veamos una película." }
+                { jp: "時間[じかん]があったら、映画[えいが]を見[み]ましょう。", es: "Si tienes tiempo, veamos una película." },
+                { jp: "大阪[おおさか]に行[い]ったら、たこ焼[や]きを食[た]べてください。", es: "Cuando vayas a Osaka, come takoyaki." }
               ],
-              excepciones: "También se puede usar para descubrimientos en el pasado.",
-              errores: "Olvidar la ら final."
+              excepciones: "También sirve para descubrimientos en el pasado. No sirve si la segunda acción ocurre antes que la primera: 日本に行くなら、カメラを買ったほうがいいです (se compra antes de ir). Tampoco es lo propio en escritura formal ni en refranes. En conversación, ante la duda, suele funcionar.",
+              errores: "✗ 日本に行ったら、カメラを買ったほうがいいです, si se quiere decir antes del viaje (significa comprarla una vez allí). Olvidar la ら final."
           },
           {
             id: "C5C3",
@@ -1424,13 +1554,16 @@ const GRAMATICA = [
             patron: "V-ば (Condicional formal)",
             significado: "Si... (Condición necesaria)",
             forma: "Grupo 1: U→E + ば / Grupo 2: quitar る + れば / Irregulares: すれば, くれば",
-              explicacion: "Condición formal. Se usa mucho en refranes o para hablar de condiciones ideales.",
+              explicacion: "Condición necesaria, habitual en escritura formal y refranes. Si la primera parte es una acción, la segunda no admite bien peticiones, deseos ni intenciones; sí los admite si es un estado (adjetivo, ある, いる, potencial o negativo).",
               ejemplos: [
                 { jp: "時間[じかん]があれば、旅行[りょこう]に行[い]きたいです。", es: "Si tengo tiempo, quiero ir de viaje." },
-                { jp: "お金[かね]がなければ、買[か]えません。", es: "Si no tengo dinero, no puedo comprar." }
+                { jp: "お金[かね]がなければ、買[か]えません。", es: "Si no tengo dinero, no puedo comprar." },
+                { jp: "もっと広[ひろ]い部屋[へや]が見[み]つかれば、引[ひ]っ越[こ]します。", es: "Si encontrase una habitación más grande, me mudaría." },
+                { jp: "日本語[にほんご]をたくさん練習[れんしゅう]すれば、上手[じょうず]になります。", es: "Si practicas mucho japonés, mejorarás." },
+                { jp: "入場料[にゅうじょうりょう]がもっと安[やす]ければ、毎日[まいにち]ディズニーランドに行[い]きたいです。", es: "Si la entrada fuera más barata, querría ir a Disneyland cada día." }
               ],
               excepciones: "Con adjetivos: い→ければ, な→ならば.",
-              errores: "Usarlo con peticiones directas."
+              errores: "✗ 大阪に行けば、たこ焼きを食べてください。 Para pedir algo tras una acción, usar たら."
           },
           {
             id: "C5F2",
@@ -1527,13 +1660,15 @@ const GRAMATICA = [
           {
             id: "C6V5",
             patron: "A は B に V-(ら) れます／A は B に N を V-(ら) れます",
-            significado: "Sufrir que alguien haga algo a una parte de mi cuerpo",
+            significado: "Sufrir que alguien haga algo a una parte de mi cuerpo o a algo mío",
             forma: "A (víctima) は + B (agente) に + (N を) + Verbo pasivo",
-              explicacion: "Se usa cuando alguien (B) realiza una acción que afecta al sujeto (A), ya sea directamente o a través de una posesión.",
+              explicacion: "Se usa cuando alguien (B) realiza una acción que afecta al sujeto (A), ya sea directamente o a través de una posesión o algo que le concierne. El objeto (N) puede ser una parte del cuerpo, una posesión o algo que se le pregunta o hace indirectamente.",
               ejemplos: [
                 { jp: "私[わたし]は友達[ともだち]に足[あし]を踏[ふ]まれました。", es: "Mi amigo me pisó el pie." },
                 { jp: "私[わたし]は泥棒[どろぼう]に財布[さいふ]を盗[ぬす]まれました。", es: "El ladrón me robó la cartera." },
-                { jp: "昨日[きのう]、雨[あめ]に降[ふ]られました。", es: "Ayer me pilló la lluvia." }
+                { jp: "昨日[きのう]、雨[あめ]に降[ふ]られました。", es: "Ayer me pilló la lluvia." },
+                { jp: "私[わたし]は姉[あね]にパソコンを壊[こわ]されました。", es: "Mi hermana me rompió el ordenador." },
+                { jp: "私[わたし]は知[し]らない人[ひと]に道[みち]を聞[き]かれました。", es: "Un desconocido me preguntó el camino." }
               ],
               excepciones: "El agente siempre lleva la partícula に.",
               errores: "Usar la partícula が para la parte del cuerpo: ✗ 足が踏まれました."
@@ -1575,10 +1710,14 @@ const GRAMATICA = [
             forma: "Persona + は/が + Verbo en forma て + くれます",
               explicacion: "Otra persona hace un favor al hablante.",
               ejemplos: [
-                { jp: "友達[ともだち]が私[わたし]に日本語[にほんご]を教[おし]えてくれました。", es: "Mi amigo me enseñó japonés." }
+                { jp: "友達[ともだち]が私[わたし]に日本語[にほんご]を教[おし]えてくれました。", es: "Mi amigo me enseñó japonés." },
+                { jp: "アニスさんが家[いえ]に呼[よ]んでくれました。", es: "Anis me invitó a su casa." },
+                { jp: "パレードでミッキーが私[わたし]に手[て]を振[ふ]ってくれました。", es: "En el desfile Mickey me saludó con la mano." },
+                { jp: "友達[ともだち]が私[わたし]にジュースを買[か]ってくれました。", es: "Mi amigo me trajo un zumo (sin pedírselo)." },
+                { jp: "ルームメイトにケーキを食[た]べられました。", es: "Mi compañero de piso se me comió la tarta. (Queja: pasiva)" }
               ],
-              excepciones: "Forma humilde: くださいます.",
-              errores: "Usarlo para favores que yo hago: ✗ 私が友達に教えてくれました."
+              excepciones: "Forma honorífica: くださいます. Suele indicar iniciativa del otro (tendencia, no regla).",
+              errores: "✗ 私が友達に教えてくれました. Si es una queja, てくれる no vale: ルームメイトが私のケーキを食べてくれました suena a favor."
           },
           {
             id: "C6D4",
@@ -1587,9 +1726,12 @@ const GRAMATICA = [
             forma: "Persona (receptor) + は + Persona (dador) + に + Verbo en forma て + もらいます",
               explicacion: "El hablante recibe un favor.",
               ejemplos: [
-                { jp: "私[わたし]は彼[かれ]に日本語[にほんご]を教[おし]えてもらいました。", es: "Recibí el favor de que él me enseñara japonés." }
+                { jp: "私[わたし]は彼[かれ]に日本語[にほんご]を教[おし]えてもらいました。", es: "Recibí el favor de que él me enseñara japonés." },
+                { jp: "アニスさんに通訳[つうやく]してもらいました。", es: "Anis me hizo de intérprete." },
+                { jp: "私[わたし]は友達[ともだち]に分[わ]からないスペイン語[ご]を教[おし]えてもらいました。", es: "Mi amigo me explicó el español que no entendía." },
+                { jp: "私[わたし]は友達[ともだち]にジュースを買[か]ってもらいました。", es: "Mi amigo me compró un zumo (se lo pedí)." }
               ],
-              excepciones: "Forma humilde: いただきます.",
+              excepciones: "Forma humilde: いただきます. Suele indicar que hubo petición, directa o indirecta (tendencia, no regla).",
               errores: "Usarlo cuando yo hago el favor."
           },
           {
@@ -1597,10 +1739,12 @@ const GRAMATICA = [
             patron: "V-てあげる／くれる (Favor a una persona con を)",
             significado: "Hacer un favor en el que la persona beneficiada va con を",
             forma: "Verbo en forma て (送る, 呼ぶ, 手伝う…) + あげる／くれる",
-              explicacion: "Con verbos cuyo objeto es la persona, esta mantiene を (友達を手伝ってあげる), no に. Ej: 駅まで送ってあげる (llevar a alguien a la estación), 家に呼んでくれる (invitar a alguien a casa).",
+              explicacion: "La partícula de la persona depende del verbo. に: 教える, 貸す, 料理を作る. を: 手伝う, 連れて行く, 迎えに行く. の, cuando se ayuda con algo suyo: 弟の宿題を手伝う.",
               ejemplos: [
                 { jp: "彼女[かのじょ]は友達[ともだち]を駅[えき]まで送[おく]ってあげました。", es: "Ella llevó a su amiga a la estación." },
-                { jp: "アニスさんが家[いえ]に呼[よ]んでくれました。", es: "Anis me invitó a su casa." }
+                { jp: "アニスさんが家[いえ]に呼[よ]んでくれました。", es: "Anis me invitó a su casa." },
+                { jp: "私[わたし]はハビビにクッキーを買[か]ってあげました。", es: "Le compré galletas a Habibi." },
+                { jp: "弟[おとうと]の宿題[しゅくだい]を手伝[てつだ]ってあげました。", es: "Ayudé a mi hermano pequeño con sus deberes." }
               ],
               excepciones: "Si el favor lo hago yo, uso あげる. Si lo hace otro por mí, uso くれる.",
               errores: "Usar くれる cuando el que hace el favor soy yo (✗ 私が友達を送ってくれました → ✓ 私が友達を送ってあげました)."
@@ -1613,10 +1757,12 @@ const GRAMATICA = [
               explicacion: "Indica que otra persona da algo al hablante (o a su grupo cercano). El sujeto es siempre el dador, y el receptor (yo) no se marca con に si es obvio, o se usa 私に si hay ambigüedad.",
               ejemplos: [
                 { jp: "友達[ともだち]が本[ほん]をくれました。", es: "Mi amigo me dio un libro." },
-                { jp: "母[はは]がお金[かね]をくれました。", es: "Mi madre me dio dinero." }
+                { jp: "母[はは]がお金[かね]をくれました。", es: "Mi madre me dio dinero." },
+                { jp: "母[はは]は私[わたし]にマフラーをくれました。", es: "Mi madre me dio una bufanda." },
+                { jp: "友達[ともだち]は妹[いもうと]にマフラーをくれました。", es: "Un amigo le dio una bufanda a mi hermana pequeña." }
               ],
-              excepciones: "Si el receptor no soy yo (o mi grupo), se usa あげる, no くれる.",
-              errores: "Usar くれる cuando yo doy a otro: ✗ 私が友達に本をくれました → ✓ 私が友達に本をあげました."
+              excepciones: "くれる va de fuera (外) hacia mí o los míos (内). De mí hacia fuera, o entre ajenos, se usa あげる. Entre familiares lo neutro es あげる; くれる indica que me pongo del lado de quien recibe.",
+              errores: "✗ 友達は私にプレゼントをあげました → ✓ くれました. ✗ 私が友達に本をくれました → ✓ あげました."
           }
         ]
       }
@@ -1659,12 +1805,15 @@ const GRAMATICA = [
             patron: "(かず cantidad) も",
             significado: "¡Hasta...! / ¡Nada menos que...!",
             forma: "Cantidad + も + Verbo",
-              explicacion: "Enfatiza una cantidad, a menudo con sorpresa.",
+              explicacion: "Enfatiza que una cantidad es grande. Con tiempo se usa かかる y con precios する.",
               ejemplos: [
-                { jp: "昨日[きのう]、ビールを5本[ほん]も飲[の]みました。", es: "Ayer me bebí nada menos que 5 cervezas." }
+                { jp: "昨日[きのう]、ビールを5本[ほん]も飲[の]みました。", es: "Ayer me bebí nada menos que 5 cervezas." },
+                { jp: "チャットは楽[たの]しいので、何時間[なんじかん]もやります。", es: "Como chatear es divertido, me paso horas." },
+                { jp: "学校[がっこう]までいつも30分[ぷん]で行[い]けますが、今日[きょう]は事故[じこ]で1時間[じかん]もかかりました。", es: "Siempre llego al colegio en 30 minutos, pero hoy por un accidente he tardado nada menos que una hora." },
+                { jp: "このコーヒーは1杯[ぱい]1000円[えん]もします。", es: "Este café cuesta nada menos que 1000 yenes la taza." }
               ],
               excepciones: "La partícula も sustituye a が o を.",
-              errores: "Usar を con も."
+              errores: "Usar を con も. ✗ 1000円もです → ✓ 1000円もします."
           },
           {
             id: "C7Q5",
@@ -1919,12 +2068,13 @@ const GRAMATICA = [
           },
           {
             id: "C8K4",
-            patron: "もうす",
+            patron: "もうす／もうしあげる",
             significado: "Decir/Llamarse (Humilde)",
             forma: "Sustituye a 言う, 名乗る",
-              explicacion: "Presentación personal o informar algo propio.",
+              explicacion: "申す es humilde de cara al oyente (presentarse o informar de algo propio). Si lo dicho va dirigido a la persona respetada, se usa 申し上げる.",
               ejemplos: [
-                { jp: "田中[たなか]と申[もう]します。", es: "Me llamo Tanaka." }
+                { jp: "田中[たなか]と申[もう]します。", es: "Me llamo Tanaka." },
+                { jp: "私[わたし]は先生[せんせい]にそう申[もう]し上[あ]げました。", es: "Se lo he dicho al profesor." }
               ],
               excepciones: "",
               errores: ""
